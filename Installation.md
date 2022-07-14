@@ -1,6 +1,6 @@
 # Installation instructions
 
-Download the latest version of Mesh2HRTF from the (release section)(https://github.com/Any2HRTF/Mesh2HRTF/releases), or clone the git repository with the command `git clone --recursive https://github.com/Any2HRTF/Mesh2HRTF.git`.
+Download the latest version of Mesh2HRTF from the [release section](https://github.com/Any2HRTF/Mesh2HRTF/releases), or clone the git repository with the command `git clone --recursive https://github.com/Any2HRTF/Mesh2HRTF.git`.
 
 **Note:** The following instructions cover Unix based operating systems. Most tools can be used under MacOS and Windows as well. However, we do not test nor support Mesh2HRTF for MacOS and Windows.
 
