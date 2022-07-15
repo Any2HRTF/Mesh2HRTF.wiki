@@ -4,7 +4,7 @@ Mesh2HRTF works in in four steps:
 1. Prepare a 3D mesh for which HRTFs are calculated.
 2. Prepare a Mesh2HRTF project with [Blender](https://blender.org).
 3. Run the  numerical calculation with NumCalc (Part of Mesh2HRTF).
-4. Use the [Mesh2HRTF API](https://mesh2hrtf.readthedocs.io/en/latest/mesh2hrtf.html) or Matlab/OCTAVE to save the results as [SOFA files](https://sofaconventions.org).
+4. Use the [Mesh2HRTF API](Mesh2HRTF_API) to save the results as [SOFA files](https://sofaconventions.org).
 
 # Getting started
 
