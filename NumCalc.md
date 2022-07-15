@@ -13,7 +13,7 @@ Multiple NumCalc instances can run in parallel to speed up the calculations usin
 The results would be saved as in the example above in the folder *be.out* and the names of the output files in this case would be *NC1-25.out*, *NC26-50.out*, *NC51-75.out*, and *NC76-100.out*.
 
 ### Optimized multiple instance use
-The function `numcalc_manager` (cf. [Mesh2HRTF API](https://mesh2hrtf.readthedocs.io/)) or the script `run_numcalc_manager.py` on the repository folder *NumCalc* can be used to parallelize NumCalc in a close to optimal manner. The NumCalc manager monitors available resources (available threads, CPU, RAM) and starts a new NumCalc instance whenever possible.
+The function `numcalc_manager` (cf. [Mesh2HRTF API](Mesh2HRTF_API) available only in Python) or the script `run_numcalc_manager.py` on the repository folder *NumCalc* can be used to parallelize NumCalc in a close to optimal manner. The NumCalc manager monitors available resources (available threads, CPU, RAM) and starts a new NumCalc instance whenever possible.
 
 ### Additional command line arguments
 - The required RAM per frequency step can be estimated with the flag `-estimate_ram`. The estimated values in GB are written to *Memory.txt*. This is used by the NumCalc manager and the estimates can be read with the function `read_ram_etimates` from the [Mesh2HRTF API](https://mesh2hrtf.readthedocs.io/)
