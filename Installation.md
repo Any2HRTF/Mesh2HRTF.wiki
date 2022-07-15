@@ -4,7 +4,7 @@ Download the latest version of Mesh2HRTF from the [release section](https://gith
 
 **Note:** The following instructions cover Unix based operating systems. Most tools can be used under MacOS and Windows as well. However, we do not test nor support Mesh2HRTF for MacOS and Windows.
 
-## Mesh2Input
+## Blender Export
 These steps are required to export Mesh2HRTF projects from Blender.
 
 Install [Blender](http://www.blender.org) (version 2.80 or newer)
