@@ -148,6 +148,12 @@ m2h.output2hrtf('path/to/YourProjectFolder')
 
 <div id="vib-title"></div>
 
+
+
+
+
+
+
 # Radiation from an active vibrating element in a rigid sphere
 
 This tutorial covers the usage of material definitions on a rigid sphere to define a volume velocity sound source (think of it as an vibrating element in the mesh) and calculate the resulting sound pressure distribution on the sphere.
@@ -159,47 +165,40 @@ This tutorial covers the usage of material definitions on a rigid sphere to defi
 
 - Prepare a Blender project and add an ico-sphere mesh as in [the first tutorial](#rig-pre-proc).
 - Switch *Viewport Shading* to *Material Preview Mode*.
-[[img src=tutorial02_05_materialpreviewmode_cropped.png   width="50%"]]
-<img src="" width="50%">
+<img src="https://user-images.githubusercontent.com/58219902/179249230-a140bee2-2f38-47ba-9e8d-d50b1a4d0b51.png" width="50%">
 
 - Select the ico-sphere and go to the *Materials* panel.
-[[img src=tutorial02_01_materialspanel_cropped.png   width="30%"]]
-<img src="" width="50%">
+<img src="https://user-images.githubusercontent.com/58219902/179249338-94995e05-634a-49b1-9b54-742b18a7905e.png" width="50%">
 
 - Add three materials ("Skin", "Left ear", "Right ear" - warning: case-sensitive!). For each:
     + Add a *Material Slot*.
     + Add a new *Material*.
     + Name it accordingly.
     + Assign a *Base Color* in the *Surface* section of the *Materials* panel.
-[[img src=tutorial02_02_03_04_06_combined_cropped.png   width="60%"]]
-<img src="" width="50%">
+<img src="https://user-images.githubusercontent.com/58219902/179249523-1e0d096b-44dd-4fd0-831e-f3c1938185a1.png" width="60%">
 
 The complete materials list looks like this:
-[[img src=tutorial02_08_completematerials.png  width="80%"]]
-<img src="" width="50%">
+<img src="https://user-images.githubusercontent.com/58219902/179249674-f2b3d839-b33d-441e-9882-e06d4d29717a.png" width="80%">
 
 - Switch the top panel to *Edit mode* (`3D View: Object Mode -> Edit mode` or `Tab`).
-[[img src=tutorial02_09_editmode_cropped.png   width="40%"]]
-<img src="" width="50%">
+<img src="https://user-images.githubusercontent.com/58219902/179249798-6c65d62b-d79d-4170-8a32-dea6293dffb8.png" width="40%">
 
 - Define all elements as *Skin* and one single element as *Left ear*:
     + Select all elements (press 'A').
-[[img src=tutorial02_10_pressA.png   width="80%"]]
-<img src="" width="50%">
+<img src="https://user-images.githubusercontent.com/58219902/179249942-8f7de791-cf71-4cfa-b938-f9f2843d252c.png" width="80%">
+
     + Assign the material *Skin* to all (should already be the case by default if you defined that material first).
     + If you are currently doing the 'Non-rigid boundary conditions' tutorial, [go back](#soft-pre-proc).
     + Switch to *Face Select*.
-[[img src=tutorial02_11_faceselect_cropped.png   width="60%"]]
-<img src="" width="50%">
+<img src="https://user-images.githubusercontent.com/58219902/179250085-507423c8-e07d-4c66-8b46-0459a6bf4df9.png" width="60%">
 
     + If you are currently doing the 'HRTF' tutorial, [go back](#hrtf-pre-proc-middle).
     +  Select a single element.
-[[img src=tutorial02_12_selectelement.png   width="80%"]]    
-<img src="" width="50%">
+<img src="https://user-images.githubusercontent.com/58219902/179250224-33a5cee6-8c45-4590-b90c-1aab44aa310c.png" width="80%">
 
     + Assign the material *Left ear* to this element.
-[[img src=tutorial02_13_assignleftear.png   width="80%"]]   
-<img src="" width="50%"> 
+<img src="https://user-images.githubusercontent.com/58219902/179250310-dca6edef-9669-47b5-a5ff-8d4fb65c53da.png" width="80%">
+
 
 <div id="vib-proj-exp"></div>
 
@@ -222,9 +221,8 @@ The complete materials list looks like this:
     + `Frequencies: Step size`
     + `Value: 1000`
 
+<img src="https://user-images.githubusercontent.com/58219902/179250495-957b7e9c-e6cf-4e7e-b32c-789871d11823.png" width="80%">
 
-[[img src=tutorial02_14_exportmenu.png width="80%"]]
-<img src="" width="50%">
 
 <div id="vib-num-calc"></div>
 <div id="vib-post-proc"></div>
@@ -240,8 +238,15 @@ The complete materials list looks like this:
 - Start [Paraview](http://www.paraview.org).
 - Load the VTK-files. They are located in */Output2HRTF/Reference_vtk* within your project folder.
 - When you click on `Apply` the visualization should look like this:
-[[img src=tutorial02_15_paraview.png width="50%"]]
-<img src="" width="50%">
+<img src="https://user-images.githubusercontent.com/58219902/179250629-0d566efb-ad09-4821-bf1b-dd00981bdbe2.png" width="50%">
+
+
+
+
+
+
+
+
 
 <div id="soft-title"></div>
 
@@ -253,18 +258,16 @@ This tutorial introduces the use of materials to define admittance boundary cond
 ### Pre-processing
 
 - Follow the steps in [the first tutorial](#rig-pre-proc) to create an Icosphere and a Light Point source in Blender (remember to name them correctly!)
- <!--   + except the Light has the following coordinates:`Location: X 0 m, Y 0.5 m, Z 0 m`
-[[img src=boundary_01_addlight.png width="30%"]] -->
-<img src="" width="50%">
+    + except the Light has the following coordinates:`Location: X 0 m, Y 0.5 m, Z 0 m`
+<img src="https://user-images.githubusercontent.com/58219902/179251575-ed9baa2b-0d73-485a-88df-9ef9135830ec.png" width="30%">
 
 - Similar to the Material definition of [the second tutorial](#vib-pre-proc)
     + Add a material named "ExampleAdmittance" (case-sensitive!).
-[[img src=boundary_02_material.png width="30%"]]
-<img src="" width="50%">
-
     + Assign it to the entire Ico Sphere.
+[[img src=boundary_02_material.png width="30%"]]
+<img src="https://user-images.githubusercontent.com/58219902/179251945-8d2eaf5e-e7d6-42fc-af8d-aba08430c44c.png" width="30%">
  
-This workflow can be used to assign arbitrary materials to a mesh and material data can be written with the function `write_boundary_condition` from the [Python API](https://mesh2hrtf.readthedocs.io).
+This workflow can be used to assign arbitrary materials to a mesh and material data can be written with the function `write_boundary_condition` from the [Mesh2HRTF API](Mesh2HRTF_API).
     
 <div id="soft-proj-exp"></div>
 
@@ -287,9 +290,8 @@ This workflow can be used to assign arbitrary materials to a mesh and material d
     + `Frequencies: Step size`
     + `Value: 1`
 
+<img src="https://user-images.githubusercontent.com/58219902/179252418-e4775319-334a-47de-8428-5ae2748cf38a.png" width="80%">
 
-[[img src=boundary_03_export.png width="80%"]]
-<img src="" width="50%">
 
 <div id="soft-num-calc"></div>
 <div id="soft-post-proc"></div>
@@ -305,8 +307,11 @@ This workflow can be used to assign arbitrary materials to a mesh and material d
 - Start [Paraview](http://www.paraview.org).
 - Load the VTK-files. They are located in */Output2HRTF/Reference_vtk* within your project folder.
 - When you click on `Apply` the visualization should look like this:
-[[img src=boundary_04_paraview.png width="50%"]]
-<img src="" width="50%">
+<img src="https://user-images.githubusercontent.com/58219902/179252566-81545f58-e649-4cf8-b60b-f3a0e0324182.png" width="50%">
+
+
+
+
 
 <div id="hrtf-title"></div>
 
@@ -316,31 +321,26 @@ This tutorial covers the calculation of a head-related transfer function based o
 <div id="hrtf-pre-proc"></div>
 
 ### Pre-processing
-- Open [Blender](http://www.blender.org).
-- Either open the *.blend* file or import the *.stl*, *.obj*, or *.ply* files  (`File -> Open` or `File -> Import -> ply`).  For the tutorial we use this [.blend file mesh](https://sourceforge.net/p/mesh2hrtf/wiki/Tutorials/attachment/3d_Model_uniform.blend).
-[[img src=tutorial03_01_loadmesh.png width="40%"]]
-<img src="" width="50%">
+- Open this [blender project](https://pyfar.org/wp-content/uploads/mesh2hrtf_files/unix_tutorials_hrtf.blend).
+<img src="https://user-images.githubusercontent.com/58219902/179254850-d614aad1-d3d8-4692-b2d1-d8d3bc18d6d7.png" width="40%">
+
 
 - Check if *Rotation* and *Location* are all set to `0` and *Scale*  set to `1`.
-[[img src=tutorial03_02_locationrotation.png width="30%"]]
-<img src="" width="50%">
+<img src="https://user-images.githubusercontent.com/58219902/179299018-68c11888-5e74-4215-8ff6-d48e316158d1.png" width="30%">
 
 - Check whether the ear canal is placed on the y-axis (or Frankfurt Plane).
-[[img src=tutorial03_03_earcanalonaxis.png width="60%"]]
-<img src="" width="50%">
+<img src="https://user-images.githubusercontent.com/58219902/179299028-d4a4aa12-44b4-448a-a351-a65194a34b2e.png" width="60%">
 
 - Rename the object to "Reference".
-[[img src=tutorial03_04_renamereference.png width="30%"]]
-<img src="" width="50%">
+<img src="https://user-images.githubusercontent.com/58219902/179299174-4c21eff4-277e-4691-ac7e-d97b9c596b36.png" width="30%">
 
 - Add three materials, switch to *Edit mode*, assign the *Skin* material to all elements and switch to *Face Select* as in [the second tutorial](#vib-pre-proc).
-<div id="hrtf-pre-proc-middle"></div>
-- Assign the materials *Left ear* and *Right ear* to elements within the ear canal. These will represent the microphones.
-[[img src=tutorial03_07_rightear.png width="80%"]]
-<img src="" width="50%">
 
-[[img src=tutorial03_08_leftear.png width="80%"]]
-<img src="" width="50%">
+<div id="hrtf-pre-proc-middle"></div>
+
+- Assign the materials *Left ear* and *Right ear* to elements within the ear canal. These will represent the microphones.
+<img src="https://user-images.githubusercontent.com/58219902/179299194-ca4e475b-d0e4-4b43-8888-8f13ecc27696.png" width="80%">
+<img src="https://user-images.githubusercontent.com/58219902/179299208-9bcd821f-5794-44fb-b04f-4a22e272e383.png" width="80%">
 
 - Switch back to *Object Mode* (`3D View: Edit mode -> Object Mode` or `Tab`).
 
@@ -364,8 +364,8 @@ This tutorial covers the calculation of a head-related transfer function based o
     + `Max. frequency: 16000`
     + `Frequencies: Step size`
     + `Value: 100`
-[[img src=tutorial03_16_exportmenu.png width="80%"]]
-<img src="" width="50%">
+
+<img src="https://user-images.githubusercontent.com/58219902/179299421-74c88d79-8737-4e26-b0d1-50853ab198c8.png" width="80%">
 
 <div id="hrtf-num-calc"></div>
 <div id="hrtf-post-proc"></div>
@@ -373,110 +373,33 @@ This tutorial covers the calculation of a head-related transfer function based o
 ### Numerical Calculation and Post-Processing
 
 - Follow the steps in [the first tutorial](#rig-num-calc) and [the first tutorial](#rig-post-proc).
-- You can now use the `inspect_sofa_files` function in the [Mesh2HRTF Python API](https://mesh2hrtf.readthedocs.io/en/latest/mesh2hrtf.html) to plot HRTFs for different angles.
+- You can now use the `inspect_sofa_files` function in the [Mesh2HRTF API (only available in Python)](Mesh2HRTF API) to plot HRTFs for different angles.
 - An example script to run would be:
 
 ```Python
 import mesh2hrtf
 
 folder = '/path/to/your/project/folder'
-
 mesh2hrtf.inspect_sofa_files(folder, pattern=None, atol=0.1, plot=None, savedir=None)
 ```
-- this generates the following .pdf plot in the */Output2HRTF* subfolder of your project:
-[[img src=tutorial03_17_2dplots.png width="95%"]]
-<img src="" width="50%">
 
-[[img src=tutorial03_18_3dplots.png width="30%"]]
-<img src="" width="50%">
+- this generates the following .pdf plot in the */Output2HRTF* subfolder of your project:
+
+<img src="https://user-images.githubusercontent.com/58219902/179299686-dfd1d1c4-123f-4815-8398-b6fa0907b507.png" width="95%">
+<img src="https://user-images.githubusercontent.com/58219902/179299694-2afdd641-da7d-4824-9963-1d2e0b234619.png" width="60%">
 
 **Alternative: Post-processing in MATLAB**
 - Navigate to the */Output2HRTF* folder in your project folder in Matlab.
-- Now  you can use the SOFA Matlab API toolbox ( '[Output2HRTF]') to plot your HRTF using these instructions:
+- Now  you can use the SOFA Matlab API to plot the HRTF using these instructions:
 
-    a) `your_variable = SOFAload('HRTF_ARI.sofa');`
-    b) `SOFAplotHRTF(your_variable, 'mode');`
-            `'mode'` being chosen from the following to display the HRTF:
-            
-            - 'EtcHorizontal'  energy-time curve in the horizontal plane (+/- 5 deg)
-            - 'EtcMedian'      energy-time curve in the median plane (+/- 2 deg)
-            - 'MagHorizontal'  magnitude spectra in the horizontal plane (+/- 5 deg)
-            - 'MagMedian'      magnitude spectra in the median plane (+/- 2 deg)
-            - 'magspectrum'    single magnitude spectrum for direction DIR in COLOR
- 
-The following image shows the energy time curve in the horzontal pane (mode = `EtcHorizontal`):
-
-[[img src=tutorial03_19_sofaplot.png width="50%"]]
-<img src="" width="50%">
-
-**WARNING: Using 'HRTF_ARI.sofa' with `SOFAplotHRTF` and `SOFAconvertConventions` results in time reversed HRIRs. We recommend to use the `Compute HRIRs` option during the project export in Blender and directly pass 'HRIR_ARI.sofa' to these functions.**
-
-<div id="script-title"></div>
-
-# Scripting Mesh2HRTF
-
-Additionally to the GUI-based use of Blender for preparing the Mesh2HRTF simulations, there is the option of scripting both the export and the generation of the geometries with Blender's built-in Python IDE.
-
-###Set-up
-- Open Blender. (Using  [the first tutorial](#rig-title) as an example project here.)
-- Open a new text editor window:
-    + Move the cursor to the bottom right corner of the main *3D Viewport* window.
-    + It becomes a Plus shape.
-[[img src=scripting_01_newwindow_cropped.png width="50%"]]
-<img src="" width="50%">
-
-    + Click and pull to the left, opening a second *3D Viewport* window.
-[[img src=scripting_02_newwindow.png width="80%"]]
-<img src="" width="50%">
-
-    + In the settings at the top, change this to *Text Editor*.
-[[img src=scripting_03_texteditor_cropped.png width="50%"]]
-<img src="" width="50%">
-
-- Now your screen should look something like this:
-[[img src=scripting_04_texteditor.png width="80%"]]
-<img src="" width="50%">
-
-- Press `New` at the top of the text editor to open an empty text console.
-- Optionally, enable Python Tooltips (`Edit -> Preferences -> Interface -> Display`).
-[[img src=scripting_05_tooltips.png width="50%"]]
-<img src="" width="50%">
-
-- This way a Python command will be displayed for each scriptable element when hovering the cursor over it. For example like this:
-[[img src=scripting_06_tooltips_cropped.png width="30%"]]
-<img src="" width="50%">
-
-### Export
-Now, instead of using the export window, you can copy and adjust the following script into the text editor.
-```Python
-import bpy  # this imports the Blender Python API that is available from within Blender
-
-# save Mesh2HRTF project ----------------------------------
-bpy.ops.export_mesh2hrtf.inp(
-    title="Scattering from a rigid sphere by a point source",
-    method="ML-FMM BEM",
-    sourceType = "Point source",
-    filepath="/path/to/project_folder",              # this is the folder where the Mesh2HRTF project is saved
-    programPath="/path/to/mesh2hrtf-git/mesh2hrtf",  # change this to the location of Mesh2HRTF
-    pictures=False,
-    reference=False,
-    computeHRIRs=False,
-    unit="m",
-    speedOfSound="343.18",                           # this is passed as a string
-    densityOfMedium="1.1839",                        # this is passed as a string
-    evaluationGrids="Default",
-    materialSearchPaths='None',
-    minFrequency=1000,
-    maxFrequency=16000,
-    frequencyVectorType="Step size",
-    frequencyVectorValue=1000)
 ```
-[[img src=scripting_07_export.png width="80%"]]
-<img src="" width="50%">
+your_variable = SOFAload('HRTF_ARI.sofa');
+SOFAplotHRTF(your_variable, 'mode');
+```
 
-Press the `"Play"` button at the top of the text editor to execute the script. This alternative method triggers the exact same export routine described in  [the first tutorial](#rig-proj-exp) .
+The following image shows the energy time curve in the horzontal pane (`mode = EtcHorizontal`):
 
-Please note! The variables *speedOfSound* and *densityOfMedium* are string representations of the numbers. This was done in order to avoid rounding errors due to limited precision in Blender. The strings are written into the *NC.inp* text file where they are then correctly used for the numerical calculation.
+<img src="https://user-images.githubusercontent.com/58219902/179300015-d756d5e7-fb4e-4f24-9deb-202cf256efb9.png" width="50%">
 
-### Other
-Apart from the Export Mesh2HRTF routine, you can script almost any other operation in Blender and in this way hard code your pre-processing steps. For instance you could loop over several iterations with small changes in your setup or export parameters easily. For more information on scripting Blender, [refer to the Blender documentation](https://docs.blender.org/api/current/index.html).
+
+**WARNING: Using 'HRTF_ARI.sofa' with `SOFAplotHRTF` and `SOFAconvertConventions` results in time reversed HRIRs (as above). We recommend to use the `Compute HRIRs` option during the project export in Blender and directly pass 'HRIR_ARI.sofa' to these functions.**
