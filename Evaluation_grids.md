@@ -1,4 +1,4 @@
-Mesh2HRTF uses *EvaluationGrids* to define a sampling grid at which the sound pressure (HRTF) is computed. Typical grids used for HRTFs are spherical and have a radius of 1 to 2 meters. Mesh2HRTF contains evaluation grids in the folder **Tools/EvaluationGrids/data** that can be viewed with the function `read_evaluation_grid` from the [Mesh2HRTF API](https://mesh2hrtf.readthedocs.io). Custom grids can be generated with the function `write_evaluation_grid`.
+Mesh2HRTF uses *EvaluationGrids* to define a sampling grid at which the sound pressure (HRTF) is computed. Typical grids used for HRTFs are spherical and have a radius of 1 to 2 meters. Mesh2HRTF contains evaluation grids in the folder **Tools/EvaluationGrids/data** that can be viewed with the function `read_evaluation_grid`. Custom grids can be generated with the function `write_evaluation_grid`. Both functions are part of the [Mesh2HRTF API](Mesh2HRTF_API)
 
 An evaluation grid consists of two text files (see [Nodes and Elements](Nodes_and_Elements) for a more detailed description).
 
