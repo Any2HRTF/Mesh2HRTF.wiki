@@ -1,4 +1,3 @@
-# NumCalc
 The folder *NumCalc* in the Mesh2HRTF repository contains the source code for calculating HRTFs in the folder *src*, the compiled binary in the folder *bin* (see [installation](Installation)), and functions/scripts to optimally run NumCalc on Mesh2HRTF projects. The following explains how different ways to run NumCalc.
 
 ### Single instance use
