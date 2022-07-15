@@ -12,6 +12,8 @@ Mesh2HRTF works in in four steps:
 
 [Tutorials](Tutorials) - try the Mesh2HRTF workflow
 
+[Scripting](Scripting) - speed up your workflow with scripting
+
 [Most common errors](Most_common_errors) - avoid the most frequently encountered issues
 
 # Understanding Mesh2HRTF
