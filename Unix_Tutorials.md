@@ -48,9 +48,8 @@ This tutorial covers the scattering from a rigid sphere due to a point source th
 Once the Mesh2HRTF project is prepared in Blender it has to be exported for the numerical calculation.
 If you are currently doing the 'Scripting Blender' tutorial, [go back](#script-title).
 
-- Open the Mesh2HRTF Export Menu (`File -> Export -> Mesh2HRTF`). (If you cannot find the export option, go to the [Installation] section and follow the 'Mesh2Input' section.)
-[[img src=tutorial01_08_gotoexportmenu_cropped.png  width="50%"]]
-<img src="" width="50%">
+- Open the Mesh2HRTF Export Menu (`File -> Export -> Mesh2HRTF`). (If you cannot find the export option, go to the [[Installation]] section and follow the 'Mesh2Input' section.)
+<img src="https://user-images.githubusercontent.com/58219902/179226171-6f20a33a-c78e-4c99-a36c-bae403285ab1.png" width="50%">
 
 - Choose or create an export folder, e.g., */Users/JDoe/Simulations/RigidSpherePointSource*.
 
@@ -74,75 +73,61 @@ If you are currently doing the 'Scripting Blender' tutorial, [go back](#script-t
     + `Frequencies: Step size`
     + `Value: 1000`
 
-[[img src=tutorial01_09_exportmenu.png width="80%"]]
-<img src="" width="50%">
+<img src="https://user-images.githubusercontent.com/58219902/179226340-6f4fcc2f-0615-4687-b824-50634a033a18.png" width="80%">
 
 - Press `Export Mesh2HRTF`.
 
-
-- A detailed description of all export parameters can be found [here](Mesh2HRTF Export Parameters).
-- A detailed description of the project folder structure that is created by the export can be found [here](Mesh2HRTF Project Folder).
-- More information on how to inspect and generate Evaluation grids can be found [here](Sampling grids).
-- For errors connected to the Object mesh created in the Blender scene, check [Preparing the mesh].
-
-
-
+- A detailed description of all export parameters can be found [here](Mesh2HRTF_Export_Parameters).
+- A detailed description of the project folder structure that is created by the export can be found [here](Mesh2HRTF_Project_Folder).
+- More information on how to inspect and generate Evaluation grids can be found [here](Sampling_grids).
+- For errors connected to the Object mesh created in the Blender scene, check [[Preparing_the_mesh]].
 
 - If you are working on the 'Radiation' tutorial, [go back](#vib-proj-exp).
 - If you are currently doing the 'Non-rigid boundary conditions' tutorial, [go back](#soft-proj-exp).
 - If you are currently doing the 'HRTF' tutorial, [go back](#hrtf-proj-exp).
 
 <div id="rig-num-calc"></div>
-###Numerical calculation
+
+### Numerical calculation
 
 In the folder */Users/JDoe/Simulations/RigidSpherePointSource/NumCalc/source_1* run the command `NumCalc` from a terminal. This will calculate the sound field for all frequencies using a single thread and might take a while.
 
 -  Adding `>NumCalc.txt` to the command creates an additional log file.
 -  Adding `2>NumCalcErr.txt` to the command creates an additional error log file, i.e. `NumCalc >NumCalc.txt 2>NumCalcErr.txt`.
 
-**Note:** NumCalc can be parallelized to speed up the calculations and there scripts  for automatically running one or multiple Mesh2HRTF projects. See [NumCalc] for more information
+**Note:** NumCalc can be parallelized to speed up the calculations. See [[NumCalc]] for more information.
 
-**Note:** NumCalc saves the raw data in text files. For a detailed description of the created files, see [Mesh2HRTF Project Folder]
+**Note:** NumCalc saves the raw data in text files. For a detailed description of the created files, see [[Mesh2HRTF_Project_Folder]]
 
 <div id="rig-post-proc"></div>
+
 ### Post-processing
-- If you are doing the post-processing for the first time, follow the installation steps for [Output2HRTF]
-- When all calculations are done go to your Mesh2HRTF project folder and run `python Output2HRTF.py` in a terminal. This executes *output_to_hrtf* from the *mesh2hrtf* [Python package](https://mesh2hrtf.readthedocs.io).
+- If you are doing the post-processing for the first time, follow the [installation](Installation) steps for Output2HRTF
+- When all calculations are done go *output2hrtf* from the [Mesh2HRTF API](https://mesh2hrtf.readthedocs.io). e.g. using iPython
+~~~
+ipython
+import mesh2hrtf as m2h
+m2h.output2hrtf('path/to/YourProjectFolder')
+~~~
 - The following files are created in *YourProjectFolder/Output2HRTF*:
-    -  *HRTF_**evalgrid name** .sofa* - the sound pressure at the evaluation grid nodes in the SOFA file format. For example use [sofar](https://sofar.readthedocs.io/en/stable/examples.html) to read data inside SOFA files and see [sofaconventions](https://sofaconventions.org) for more information on the SOFA file format.
-    -   *HRIR_**evalgrid name** .sofa* - the impulse responses in at the evaluation grid nodes in the SOFA file format
+    -  *HRTF_EvaluationGridName.sofa*: the sound pressure at the evaluation grid nodes in the SOFA file format. For example use [sofar](https://sofar.readthedocs.io/en/stable/examples.html) to read data inside SOFA files and see [sofaconventions](https://sofaconventions.org) for more information on the SOFA file format.
+    -   *HRIR_EvaluationGridName.sofa*: the impulse responses in at the evaluation grid nodes in the SOFA file format
     -   *ObjectMesh_Reference.npz* - the pressure on the 3D mesh as numpy arrays.
-    -  *report_source_X.csv* - a log file for each source simulated in*NumCalc/source_X*, containing information about convergence and computation time for each frequency step. If known issues occurred, there will be a file *report_issues.txt* .
+    -  *report_source_X.csv* - a log file for each source simulated in*NumCalc/source_x*, containing information about convergence and computation time for each frequency step. If known issues occurred, there will be a file *report_issues.txt*.
 
-- To generate VTK files for visualization in Paraview, you need to run *export_to_vtk* from the *mesh2hrtf* [Python package](https://mesh2hrtf.readthedocs.io) in a next step.
+- To generate VTK files for visualization in Paraview, you need to run *output2vtk* from the [Mesh2HRTF API](https://mesh2hrtf.readthedocs.io) in a next step.
 - The following files are created in *YourProjectFolder/Output2HRTF/Reference_vtk*:
-    - *frequency_step_**frequency index**.vtk* - SPL values on  the object mesh for each frequency that was simulated in VTK format
+    - *frequency_step_frequency index.vtk* - SPL values on  the object mesh for each frequency that was simulated in VTK format
 
-- If you want to process or delete data from multiple Mesh2HRTF projects, you can use the functions `outputs_to_hrtfs` and `remove_outputs` from the [Python API](https://mesh2hrtf.readthedocs.io).
+- If you want to process or delete data from multiple Mesh2HRTF projects, you can use the functions `outputs2hrtfs` and `remove_outputs` from the [Mesh2HRTF API](https://mesh2hrtf.readthedocs.io).
 
 - If you are currently doing the 'Non-rigid boundary conditions' tutorial, [go back](#soft-post-proc).
 - If you are working on the 'HRTF' tutorial, [go back](#hrtf-post-proc).   
-
-**Alternative: Octave/Matlab Post-processing**
-- When all calculation processes are done, start Octave or Matlab.
-- If you are doing the post-processing for first time, follow the installation steps for [Output2HRTF]
-- Navigate to your project folder (*/Users/JDoe/Simulations/RigidSpherePointSource*).  
-
-- Run `Output2HRTF`. The following files are created in *YourProjectFolder/Output2HRTF*:
-    + *computationTime.mat* - struct containing computation times for each ear, CPU and core
-    + *ObjectMesh_**name**.mat* - mesh file for each object mesh
-    + *HRTF_**evalgrid name** .sofa* - pressure transfer functions and impulse responses in SOFA format for each evaluation grid
-
-- The repository also contains a script `Output2HRTF_RunAll.m` located in *mesh2hrtf-git/mesh2hrtf/Output2HRTF/Source*. It allows you to run `Output2HRTF` in every *NumCalc* subfolder of your project if you ran calculations on multiple CPUs/cores. It also comes with an option of deleting the raw simulation data after processing, as it can be rather storage-intensive depending on your simulation.
-   
 - If you are currently doing the 'Non-rigid boundary conditions' tutorial, [go back](#soft-post-proc).
 - If you are working on the 'HRTF' tutorial, [go back](#hrtf-post-proc).   
-   
-- Run `Output2VTK` to create VTK-files for visualization. (Make sure that you added the directory *mesh2hrtf/PostProcessing/VisualizationForParaView(Matlab)* in the source files to your Matlab path. Otherwise there might be an error!)
-- The following files are created in *YourProjectFolder/Visualization/ObjectMesh*:
-    + *amp_**frequency index**.vtk* - SPL values on  the object mesh for each frequency that was simulated in VTK format
 
 <div id="rig-visu"></div>
+
 ### Visualization
 
 - Start [Paraview](http://www.paraview.org).
@@ -158,7 +143,7 @@ This tutorial covers the usage of material definitions on a rigid sphere to defi
 
 <div id="vib-pre-proc"></div>
 
-### [Pre-processing](#vib-pre-proc)
+### Pre-processing
 
 - Prepare a Blender project and add an ico-sphere mesh as in [the first tutorial](#rig-pre-proc).
 - Switch *Viewport Shading* to *Material Preview Mode*.
