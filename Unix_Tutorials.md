@@ -1,9 +1,13 @@
 The following tutorials show how to use Mesh2HRTF. If you are new to Mesh2HRTF it is recommended that you go through all of the tutorials before starting your own projects. There are five basic tutorials
 
 [**Scattering from a rigid sphere**](https://github.com/Any2HRTF/Mesh2HRTF/wiki/Unix_Tutorials#scattering-from-a-rigid-sphere)
-[**Radiation from an active vibrating element in a rigid sphere**](https://github.com/Any2HRTF/Mesh2HRTF/wiki/Unix_Tutorials#radiation-from-an active-vibrating-element-in-a-rigid-sphere)
+
+[**Radiation from an active vibrating element in a rigid sphere**](https://github.com/Any2HRTF/Mesh2HRTF/wiki/Unix_Tutorials#radiation-from-an-active-vibrating-element-in-a-rigid-sphere)
+
 [**Simulations with non-rigid boundary conditions**](https://github.com/Any2HRTF/Mesh2HRTF/wiki/Unix_Tutorials#simulations-with-non-rigid-boundary-conditions)
+
 [**HRTF tutorial**](https://github.com/Any2HRTF/Mesh2HRTF/wiki/Unix_Tutorials#hrtf-tutorial)
+
 [**Scripting Mesh2HRTF**](https://github.com/Any2HRTF/Mesh2HRTF/wiki/Unix_Tutorials#scripting-mesh2hrtf)
 
 <div id="rig-title"></div>
