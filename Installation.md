@@ -29,9 +29,11 @@ These steps are required to numerically simulate HRTFs with [NumCalc](NumCalc) a
 
 ## Output2HRTF
 
+The [Mesh2HRTF API](Mesh2HRTF_API) is required for processing and inspecting HRTFs.
+
 ### Using mesh2HRTF with Python
 
-The [Mesh2HRTF API](https://mesh2hrtf.readthedocs.io) is required for processing and inspecting HRTFs. It needs to installed in the terminal, before it can be used.
+The Python API needs to installed in the terminal, before it can be used.
 
 **Environment**
 It is recommended to create an environment for *mesh2hrtf*. This can for example be done with conda or Anaconda in a terminal or the Anaconda Prompt.
