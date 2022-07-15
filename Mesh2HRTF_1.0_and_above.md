@@ -14,7 +14,7 @@ Mesh2HRTF works in in four steps:
 
 [Scripting](Scripting) - speed up your workflow with scripting
 
-[Mesh2HRTF Tools]([Mesh2HRTF_Tools]) - discover useful Tools to ease the workflow
+[Mesh2HRTF Tools](Mesh2HRTF_Tools) - discover useful Tools to ease the workflow
 
 [Most common errors](Most_common_errors) - avoid the most frequently encountered issues
 
