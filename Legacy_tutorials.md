@@ -4,16 +4,22 @@
 
 - Open [Blender](http://www.blender.org)
 - Delete any objects, to have an empty space
-- Add an ico-sphere mesh (`3D View: Add -> Mesh -> Ico Sphere`)[[img src=Tutorial_1a.png width="100%"]]
+- Add an ico-sphere mesh (`3D View: Add -> Mesh -> Ico Sphere`)
+<img src="https://user-images.githubusercontent.com/58219902/179348784-02b4e8ba-cc30-4b00-aa0b-6f564d07cedd.png" width="100%">
+
 - Adjust the mesh settings
     + `Subdivisions: 6`
     + `Size: 100`
     + `Location: 0, 0, 0`
-    + `Rotation: 0, 0, 0`[[img src=Tutorial_1b.png width="100%"]]
-- Rename the ico-sphere object to "Reference"[[img src=Tutorial_1c.png width="100%"]]
+    + `Rotation: 0, 0, 0`
+<img src="https://user-images.githubusercontent.com/58219902/179348792-9641726a-5dd7-4508-9a52-ed013de30c1c.png" width="100%">
+
+- Rename the ico-sphere object to "Reference"
+![Tutorial_1c](https://user-images.githubusercontent.com/58219902/179348798-a09932ef-09d0-4d2a-86f2-40bc446e1eae.png)
+
 - Export files for the numerical calculation (`Info: File -> Export -> NumCalc (.inp)`)
   If you cannot find the export option, go to the '[Mesh2Input](https://sourceforge.net/p/mesh2hrtf/wiki/Mesh2Input_0.4.0/)' Section and just follow the 'Installation' section
-  [[img src=Tutorial_1d.png width="100%"]]
+![Tutorial_1d](https://user-images.githubusercontent.com/58219902/179348802-ec36dda0-1386-4dd5-93ee-4b62d30243bb.png)
 
 - Choose or create an export folder, e.g., `/Users/JDoe/Simulations/RigidSpherePointSource`
 
@@ -40,8 +46,8 @@
     + `Method: ML-FMM BEM`
     + `CPU (first): depends on your setup`
     + `CPU (last): depends on your setup`
-    + `Num. of used cores: depends on your setup` ![alternate text](https://sourceforge.net/p/mesh2hrtf/wiki/Tutorials/attachment/Tutorial_1e.png)
-    +  [[img src=Tutorial_1e.png width="100%"]]
+    + `Num. of used cores: depends on your setup`
+![Tutorial_1e](https://user-images.githubusercontent.com/58219902/179348810-6a43ed26-f3c0-4b7a-8517-ae85f40eb673.png)
 
 ### Numerical Calculation
 
@@ -79,7 +85,7 @@
 
 When you click on 'Apply' the visualization should look like this:
 
-[[img src=Scattering.png width="50%"]]
+<img src="https://user-images.githubusercontent.com/58219902/179348822-c472097d-a26c-4e85-a2f5-97ccf7f2e279.png" width="50%">
 
 
 
@@ -91,20 +97,34 @@ When you click on 'Apply' the visualization should look like this:
 
 - Open [Blender](http://www.blender.org)
 - Delete any objects, to have an empty space
-- Add an ico-sphere mesh (`3D View: Add -> Mesh -> Ico Sphere`)[[img src=Tutorial_1a.png width="100%"]]
+- Add an ico-sphere mesh (`3D View: Add -> Mesh -> Ico Sphere`)
+![Tutorial_1a](https://user-images.githubusercontent.com/58219902/179348825-7f8e66bb-b770-4f88-bc48-08b3d938662f.png)
+
 - Adjust the mesh settings
     + `Subdivisions: 6`
     + `Size: 100`
     + `Location: 0, 0, 0`
-    + `Rotation: 0, 0, 0`[[img src=Tutorial_1b.png width="100%"]]
-- Rename the ico-sphere object to "Reference"[[img src=Tutorial_1c.png width="100%"]]
+    + `Rotation: 0, 0, 0`
+![Tutorial_1b](https://user-images.githubusercontent.com/58219902/179348830-df6ba446-08ef-43be-ba2a-d93c3c7d10cc.png)
+
+- Rename the ico-sphere object to "Reference"
+![Tutorial_1c](https://user-images.githubusercontent.com/58219902/179348831-1cbd636c-5ba2-4117-9053-9d22954f25cc.png)
+
 - Go to the materials panel
-- Add three materials (`Skin`,`Left ear`,`Right ear`)[[img src=Tutorial_2a.png width="100%"]]
-- Switch to edit-mode (`3D View: Object Mode -> Edit mode`)[[img src=Tutorial_2b.png width="100%"]]
+- Add three materials (`Skin`,`Left ear`,`Right ear`)
+![Tutorial_2a](https://user-images.githubusercontent.com/58219902/179348836-e10ef609-87d1-488d-b134-3140da8f9e44.png)
+
+- Switch to edit-mode (`3D View: Object Mode -> Edit mode`)
+![Tutorial_2b](https://user-images.githubusercontent.com/58219902/179348847-c2ef7915-6fb0-465c-9488-0f6d0f3399df.png)
+
 - Select all elements (press 'A')
-- Assign the material `Skin` to all [[img src=Tutorial_2c.png width="100%"]]
+- Assign the material `Skin` to all
+![Tutorial_2c](https://user-images.githubusercontent.com/58219902/179348851-aa51deef-35c7-4618-acd5-d20b80ddf55a.png)
+
 - Select a single element
-- Assign the material `Left ear` to this element[[img src=Tutorial_2d.png width="100%"]]
+- Assign the material `Left ear` to this element
+![Tutorial_2d](https://user-images.githubusercontent.com/58219902/179348856-bae38711-e630-4ce4-bc4c-083a841be642.png)
+
 - Export files for the numerical calculation (`Info: File -> Export -> NumCalc (.inp)`)
   If you cannot find the export option, go to the '[Mesh2Input](https://sourceforge.net/p/mesh2hrtf/wiki/Mesh2Input_0.4.0/)' Section and just follow the 'Installation' section
 
@@ -133,7 +153,8 @@ When you click on 'Apply' the visualization should look like this:
     + `Method: ML-FMM BEM`
     + `CPU (first): depends on your setup`
     + `CPU (last): depends on your setup`
-    + `Num. of used cores: depends on your setup`[[img src=Tutorial_2e.png width="100%"]]
+    + `Num. of used cores: depends on your setup`
+![Tutorial_2e](https://user-images.githubusercontent.com/58219902/179348864-a52e82ea-0ef1-43cb-b8ac-877e62431762.png)
 
 ### Numerical Calculation
 
@@ -171,8 +192,7 @@ If the script can't be executed or errors occur, check if you have done the Inst
   They are located in `Visualization\ObjectMesh` within your project folder
 
 When you click on 'Apply' the visualization should look like this:
-
-[[img src=Radiation.png width="50%"]]
+<img src="https://user-images.githubusercontent.com/58219902/179348877-44b8af8e-c87e-42d4-8ad5-0e01c5332891.png" width="50%">
 
 ## HRTF Calculations
 ### Uniform Calculation (all elements have the same size):
@@ -247,8 +267,7 @@ If the script can't be executed or errors occur, check if you have done the Inst
             - 'magspectrum'    single magnitude spectrum for direction DIR in COLOR
  
 The following image shows the energy time curve in the horzontal pane (mode = `EtcHorizontal`):
-
-[[img src=EtcHorizontal.jpg width="50%"]]
+<img src="https://user-images.githubusercontent.com/58219902/179348889-0b2a5154-aada-474b-b21d-94e4da4a9173.jpg" width="50%">
 
 ### Non-Uniform Calculation:
 
@@ -322,8 +341,7 @@ If the script can't be executed or errors occur, check if you have done the Inst
             - 'magspectrum'    single magnitude spectrum for direction DIR in COLOR
  
 The following image shows the energy time curve in the horzontal pane for the right ear (mode = `EtcHorizontal`):
-
-[[img src=EtcHorizontal_2.jpg width="50%"]]
+<img src="https://user-images.githubusercontent.com/58219902/179348899-3da94170-fd3a-4a58-b579-deb2a1a91ba3.jpg" width="50%">
 
 ###References
 
