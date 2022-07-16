@@ -48,8 +48,8 @@ This tutorial covers the scattering from a rigid sphere due to a point source th
 - Rename the *Point* object to "Point source" (case-sensitive!).
 <img src="https://user-images.githubusercontent.com/58219902/179224846-dfd693ac-c90c-47df-817c-ee91968f1fb6.png" width="40%">
 
-- If you are currently doing the 'Non-rigid boundary conditions' tutorial, [go back](#soft-pre-proc).
-- If you are currently doing the 'Scripting Blender with Python' tutorial, [go back](#script-title).
+- If you are currently doing the 'Non-rigid boundary conditions' tutorial, [go back](https://github.com/Any2HRTF/Mesh2HRTF/wiki/Unix_Tutorials#pre-processing-2).
+- If you are currently doing the 'Scripting Blender with Python' tutorial, [go back](https://github.com/Any2HRTF/Mesh2HRTF/wiki/Scripting).
 
 <div id="rig-proj-exp"></div>
 
@@ -158,9 +158,6 @@ m2h.output2hrtf('path/to/YourProjectFolder')
 
 This tutorial covers the usage of material definitions on a rigid sphere to define a volume velocity sound source (think of it as an vibrating element in the mesh) and calculate the resulting sound pressure distribution on the sphere.
 
-
-<div id="vib-pre-proc"></div>
-
 ### Pre-processing
 
 - Prepare a Blender project and add an ico-sphere mesh as in [the first tutorial](#rig-pre-proc).
@@ -188,7 +185,7 @@ The complete materials list looks like this:
 <img src="https://user-images.githubusercontent.com/58219902/179249942-8f7de791-cf71-4cfa-b938-f9f2843d252c.png" width="80%">
 
     + Assign the material *Skin* to all (should already be the case by default if you defined that material first).
-    + If you are currently doing the 'Non-rigid boundary conditions' tutorial, [go back](#soft-pre-proc).
+    + If you are currently doing the 'Non-rigid boundary conditions' tutorial, [go back](https://github.com/Any2HRTF/Mesh2HRTF/wiki/Unix_Tutorials#pre-processing-2).
     + Switch to *Face Select*.
 <img src="https://user-images.githubusercontent.com/58219902/179250085-507423c8-e07d-4c66-8b46-0459a6bf4df9.png" width="60%">
 
@@ -253,15 +250,13 @@ The complete materials list looks like this:
 # Simulations with non-rigid boundary conditions
 This tutorial introduces the use of materials to define admittance boundary conditions.
 
-<div id="soft-pre-proc"></div>
-
 ### Pre-processing
 
 - Follow the steps in [the first tutorial](#rig-pre-proc) to create an Icosphere and a Light Point source in Blender (remember to name them correctly!)
     + except the Light has the following coordinates:`Location: X 0 m, Y 0.5 m, Z 0 m`
 <img src="https://user-images.githubusercontent.com/58219902/179251575-ed9baa2b-0d73-485a-88df-9ef9135830ec.png" width="30%">
 
-- Similar to the Material definition of [the second tutorial](#vib-pre-proc)
+- Similar to the Material definition of [the second tutorial](https://github.com/Any2HRTF/Mesh2HRTF/wiki/Unix_Tutorials#pre-processing-1)
     + Add a material named "ExampleAdmittance" (case-sensitive!).
     + Assign it to the entire Ico Sphere.
 [[img src=boundary_02_material.png width="30%"]]
@@ -334,7 +329,7 @@ This tutorial covers the calculation of a head-related transfer function based o
 - Rename the object to "Reference".
 <img src="https://user-images.githubusercontent.com/58219902/179299174-4c21eff4-277e-4691-ac7e-d97b9c596b36.png" width="30%">
 
-- Add three materials, switch to *Edit mode*, assign the *Skin* material to all elements and switch to *Face Select* as in [the second tutorial](#vib-pre-proc).
+- Add three materials, switch to *Edit mode*, assign the *Skin* material to all elements and switch to *Face Select* as in [the second tutorial](https://github.com/Any2HRTF/Mesh2HRTF/wiki/Unix_Tutorials#pre-processing-1).
 
 <div id="hrtf-pre-proc-middle"></div>
 
