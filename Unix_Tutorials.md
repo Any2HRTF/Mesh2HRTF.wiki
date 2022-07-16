@@ -16,8 +16,6 @@ The following tutorials show how to use Mesh2HRTF. If you are new to Mesh2HRTF i
 
 This tutorial covers the scattering from a rigid sphere due to a point source that radiates sound.
 
-<div id="rig-pre-proc"></div>
-
 ### Pre-processing
 
 - Open [Blender](http://www.blender.org).
@@ -51,12 +49,10 @@ This tutorial covers the scattering from a rigid sphere due to a point source th
 - If you are currently doing the 'Non-rigid boundary conditions' tutorial, [go back](https://github.com/Any2HRTF/Mesh2HRTF/wiki/Unix_Tutorials#pre-processing-2).
 - If you are currently doing the 'Scripting Blender with Python' tutorial, [go back](https://github.com/Any2HRTF/Mesh2HRTF/wiki/Scripting).
 
-<div id="rig-proj-exp"></div>
-
 ### Project export
 
 Once the Mesh2HRTF project is prepared in Blender it has to be exported for the numerical calculation.
-If you are currently doing the 'Scripting Blender' tutorial, [go back](#script-title).
+If you are currently doing the 'Scripting Blender' tutorial, [go back](https://github.com/Any2HRTF/Mesh2HRTF/wiki/Scripting).
 
 - Open the Mesh2HRTF Export Menu (`File -> Export -> Mesh2HRTF`). (If you cannot find the export option, go to the [[Installation]] section and follow the 'Mesh2Input' section.)
 <img src="https://user-images.githubusercontent.com/58219902/179226171-6f20a33a-c78e-4c99-a36c-bae403285ab1.png" width="50%">
@@ -92,11 +88,9 @@ If you are currently doing the 'Scripting Blender' tutorial, [go back](#script-t
 - More information on how to inspect and generate Evaluation grids can be found [here](Sampling_grids).
 - For errors connected to the Object mesh created in the Blender scene, check [[Preparing_the_mesh]].
 
-- If you are working on the 'Radiation' tutorial, [go back](#vib-proj-exp).
-- If you are currently doing the 'Non-rigid boundary conditions' tutorial, [go back](#soft-proj-exp).
-- If you are currently doing the 'HRTF' tutorial, [go back](#hrtf-proj-exp).
-
-<div id="rig-num-calc"></div>
+- If you are working on the 'Radiation' tutorial, [go back](https://github.com/Any2HRTF/Mesh2HRTF/wiki/Unix_Tutorials#project-export-1).
+- If you are currently doing the 'Non-rigid boundary conditions' tutorial, [go back](https://github.com/Any2HRTF/Mesh2HRTF/wiki/Unix_Tutorials#project-export-2).
+- If you are currently doing the 'HRTF' tutorial, [go back](https://github.com/Any2HRTF/Mesh2HRTF/wiki/Unix_Tutorials#project-export-3).
 
 ### Numerical calculation
 
@@ -108,8 +102,6 @@ In the folder */Users/JDoe/Simulations/RigidSpherePointSource/NumCalc/source_1* 
 **Note:** NumCalc can be parallelized to speed up the calculations. See [[NumCalc]] for more information.
 
 **Note:** NumCalc saves the raw data in text files. For a detailed description of the created files, see [[Mesh2HRTF_Project_Folder]]
-
-<div id="rig-post-proc"></div>
 
 ### Post-processing
 - If you are doing the post-processing for the first time, follow the [installation](Installation) steps for Output2HRTF
@@ -131,10 +123,8 @@ m2h.output2hrtf('path/to/YourProjectFolder')
 
 - If you want to process or delete data from multiple Mesh2HRTF projects, you can use the functions `outputs2hrtfs` and `remove_outputs` from the [Mesh2HRTF API](https://mesh2hrtf.readthedocs.io).
 
-- If you are currently doing the 'Non-rigid boundary conditions' tutorial, [go back](#soft-post-proc).
-- If you are working on the 'HRTF' tutorial, [go back](#hrtf-post-proc).   
-- If you are currently doing the 'Non-rigid boundary conditions' tutorial, [go back](#soft-post-proc).
-- If you are working on the 'HRTF' tutorial, [go back](#hrtf-post-proc).   
+- If you are currently doing the 'Non-rigid boundary conditions' tutorial, [go back](https://github.com/Any2HRTF/Mesh2HRTF/wiki/Unix_Tutorials#numerical-calculation-and-post-processing-1).
+- If you are working on the 'HRTF' tutorial, [go back](https://github.com/Any2HRTF/Mesh2HRTF/wiki/Unix_Tutorials#numerical-calculation-and-post-processing-2).   
 
 <div id="rig-visu"></div>
 
@@ -160,7 +150,7 @@ This tutorial covers the usage of material definitions on a rigid sphere to defi
 
 ### Pre-processing
 
-- Prepare a Blender project and add an ico-sphere mesh as in [the first tutorial](#rig-pre-proc).
+- Prepare a Blender project and add an ico-sphere mesh as in [the first tutorial](https://github.com/Any2HRTF/Mesh2HRTF/wiki/Unix_Tutorials#pre-processing).
 - Switch *Viewport Shading* to *Material Preview Mode*.
 <img src="https://user-images.githubusercontent.com/58219902/179249230-a140bee2-2f38-47ba-9e8d-d50b1a4d0b51.png" width="50%">
 
@@ -189,7 +179,7 @@ The complete materials list looks like this:
     + Switch to *Face Select*.
 <img src="https://user-images.githubusercontent.com/58219902/179250085-507423c8-e07d-4c66-8b46-0459a6bf4df9.png" width="60%">
 
-    + If you are currently doing the 'HRTF' tutorial, [go back](#hrtf-pre-proc-middle).
+    + If you are currently doing the 'HRTF' tutorial, [go back](https://github.com/Any2HRTF/Mesh2HRTF/wiki/Unix_Tutorials#pre-processing-3).
     +  Select a single element.
 <img src="https://user-images.githubusercontent.com/58219902/179250224-33a5cee6-8c45-4590-b90c-1aab44aa310c.png" width="80%">
 
@@ -197,11 +187,9 @@ The complete materials list looks like this:
 <img src="https://user-images.githubusercontent.com/58219902/179250310-dca6edef-9669-47b5-a5ff-8d4fb65c53da.png" width="80%">
 
 
-<div id="vib-proj-exp"></div>
-
 ### Project export
 
-- Follow the steps in [the first tutorial](#rig-proj-exp), but using the following export settings:
+- Follow the steps in [the first tutorial](https://github.com/Any2HRTF/Mesh2HRTF/wiki/Unix_Tutorials#project-export), but using the following export settings:
     + `Title: Radiation from an active vibrating element in a sphere`
     + `BEM Method: ML-FMM BEM`
     + `Source Type: Left ear`
@@ -226,7 +214,7 @@ The complete materials list looks like this:
 
 ### Numerical Calculation and Post-Processing
 
-- Follow the steps in [the first tutorial](#rig-num-calc) and [the first tutorial](#rig-post-proc).
+- Follow the steps in [the first tutorial](https://github.com/Any2HRTF/Mesh2HRTF/wiki/Unix_Tutorials#numerical-calculation) and [the first tutorial](https://github.com/Any2HRTF/Mesh2HRTF/wiki/Unix_Tutorials#post-processing).
 
 <div id="vib-visu"></div>
 
@@ -252,7 +240,7 @@ This tutorial introduces the use of materials to define admittance boundary cond
 
 ### Pre-processing
 
-- Follow the steps in [the first tutorial](#rig-pre-proc) to create an Icosphere and a Light Point source in Blender (remember to name them correctly!)
+- Follow the steps in [the first tutorial](https://github.com/Any2HRTF/Mesh2HRTF/wiki/Unix_Tutorials#pre-processing) to create an Icosphere and a Light Point source in Blender (remember to name them correctly!)
     + except the Light has the following coordinates:`Location: X 0 m, Y 0.5 m, Z 0 m`
 <img src="https://user-images.githubusercontent.com/58219902/179251575-ed9baa2b-0d73-485a-88df-9ef9135830ec.png" width="30%">
 
@@ -263,12 +251,10 @@ This tutorial introduces the use of materials to define admittance boundary cond
 <img src="https://user-images.githubusercontent.com/58219902/179251945-8d2eaf5e-e7d6-42fc-af8d-aba08430c44c.png" width="30%">
  
 This workflow can be used to assign arbitrary materials to a mesh and material data can be written with the function `write_boundary_condition` from the [Mesh2HRTF API](Mesh2HRTF_API).
-    
-<div id="soft-proj-exp"></div>
 
 ### Project export
 
-- Follow the steps in [the first tutorial](#rig-proj-exp), but using the following export settings:
+- Follow the steps in [the first tutorial](https://github.com/Any2HRTF/Mesh2HRTF/wiki/Unix_Tutorials#project-export), but using the following export settings:
     + `Title: Non-rigid boundary conditions`
     + `BEM Method: ML-FMM BEM`
     + `Source Type: Point source`
@@ -287,13 +273,9 @@ This workflow can be used to assign arbitrary materials to a mesh and material d
 
 <img src="https://user-images.githubusercontent.com/58219902/179252418-e4775319-334a-47de-8428-5ae2748cf38a.png" width="80%">
 
-
-<div id="soft-num-calc"></div>
-<div id="soft-post-proc"></div>
-
 ### Numerical Calculation and Post-Processing
 
-- Follow the steps in [the first tutorial](#rig-num-calc) and [the first tutorial](#rig-post-proc).
+- Follow the steps in [the first tutorial](https://github.com/Any2HRTF/Mesh2HRTF/wiki/Unix_Tutorials#numerical-calculation) and [the first tutorial](https://github.com/Any2HRTF/Mesh2HRTF/wiki/Unix_Tutorials#post-processing).
 
 <div id="soft-visu"></div>
 
@@ -313,8 +295,6 @@ This workflow can be used to assign arbitrary materials to a mesh and material d
 # HRTF tutorial
 This tutorial covers the calculation of a head-related transfer function based on a head-shaped mesh and a volume velocity sources at the blocked ear channel entrances. 
 
-<div id="hrtf-pre-proc"></div>
-
 ### Pre-processing
 - Open this [blender project](https://pyfar.org/wp-content/uploads/mesh2hrtf_files/unix_tutorials_hrtf.blend).
 <img src="https://user-images.githubusercontent.com/58219902/179254850-d614aad1-d3d8-4692-b2d1-d8d3bc18d6d7.png" width="40%">
@@ -331,19 +311,15 @@ This tutorial covers the calculation of a head-related transfer function based o
 
 - Add three materials, switch to *Edit mode*, assign the *Skin* material to all elements and switch to *Face Select* as in [the second tutorial](https://github.com/Any2HRTF/Mesh2HRTF/wiki/Unix_Tutorials#pre-processing-1).
 
-<div id="hrtf-pre-proc-middle"></div>
-
 - Assign the materials *Left ear* and *Right ear* to elements within the ear canal. These will represent the microphones.
 <img src="https://user-images.githubusercontent.com/58219902/179299194-ca4e475b-d0e4-4b43-8888-8f13ecc27696.png" width="80%">
 <img src="https://user-images.githubusercontent.com/58219902/179299208-9bcd821f-5794-44fb-b04f-4a22e272e383.png" width="80%">
 
 - Switch back to *Object Mode* (`3D View: Edit mode -> Object Mode` or `Tab`).
 
-<div id="hrtf-proj-exp"></div>
-
 ### Project export
 
-- Follow the steps in [the first tutorial](#rig-proj-exp), but using the following export settings:
+- Follow the steps in [the first tutorial](https://github.com/Any2HRTF/Mesh2HRTF/wiki/Unix_Tutorials#project-export), but using the following export settings:
     + `Title: Uniform HRTF Calculation`
     + `BEM Method: ML-FMM BEM`
     + `Source Type: Both ears`
@@ -362,12 +338,9 @@ This tutorial covers the calculation of a head-related transfer function based o
 
 <img src="https://user-images.githubusercontent.com/58219902/179299421-74c88d79-8737-4e26-b0d1-50853ab198c8.png" width="80%">
 
-<div id="hrtf-num-calc"></div>
-<div id="hrtf-post-proc"></div>
-
 ### Numerical Calculation and Post-Processing
 
-- Follow the steps in [the first tutorial](#rig-num-calc) and [the first tutorial](#rig-post-proc).
+- Follow the steps in [the first tutorial](https://github.com/Any2HRTF/Mesh2HRTF/wiki/Unix_Tutorials#numerical-calculation) and [the first tutorial](https://github.com/Any2HRTF/Mesh2HRTF/wiki/Unix_Tutorials#post-processing).
 - You can now use the `inspect_sofa_files` function in the [Mesh2HRTF API (only available in Python)](Mesh2HRTF API) to plot HRTFs for different angles.
 - An example script to run would be:
 
