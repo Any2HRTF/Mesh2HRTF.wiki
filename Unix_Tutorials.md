@@ -37,7 +37,7 @@ This tutorial covers the scattering from a rigid sphere due to a point source th
 - Rename the *Icosphere* object to "Reference" (case-sensitive!).
 <img src="https://user-images.githubusercontent.com/58219902/179223139-beb19233-ff08-44d5-85da-0d8163baf485.png" width="40%">
 
-- If you are working on the *Radiation* tutorial, [go back](#vib-pre-proc).
+- If you are working on the *Radiation* tutorial, [go back](https://github.com/Any2HRTF/Mesh2HRTF/wiki/Unix_Tutorials#pre-processing-1).
 - Add a point light that will give the position of the point source used in the numerical calculations (`Add -> Light -> Point`).
 <img src="https://user-images.githubusercontent.com/58219902/179223442-e7ab730d-9fee-40d8-8fd1-40641cad79e4.png" width="50%">
 
