@@ -343,7 +343,7 @@ If the script can't be executed or errors occur, check if you have done the Inst
 The following image shows the energy time curve in the horzontal pane for the right ear (mode = `EtcHorizontal`):
 <img src="https://user-images.githubusercontent.com/58219902/179348899-3da94170-fd3a-4a58-b579-deb2a1a91ba3.jpg" width="50%">
 
-###References
+### References
 
 Ziegelwanger, H., Majdak, P., Kreuzer, W. (2015): 
 Numerical calculation of listener-specific head-related transfer functions and sound localization: Microphone model and mesh discretization, in: The Journal of the Acoustical Society of America
