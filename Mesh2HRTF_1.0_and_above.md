@@ -33,7 +33,7 @@ Mesh2HRTF works in in four steps:
 
 [Mesh preparation](Preparing_the_mesh)
 
-[Nodes and Elements](Nodes_and_Elements)
+[Evaluation grids](Evaluation_grids)
 
 [NumCalc](NumCalc)
 
