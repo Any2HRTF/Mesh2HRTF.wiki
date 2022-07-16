@@ -18,7 +18,7 @@
 ![Tutorial_1c](https://user-images.githubusercontent.com/58219902/179348798-a09932ef-09d0-4d2a-86f2-40bc446e1eae.png)
 
 - Export files for the numerical calculation (`Info: File -> Export -> NumCalc (.inp)`)
-  If you cannot find the export option, go to the '[Mesh2Input](https://sourceforge.net/p/mesh2hrtf/wiki/Mesh2Input_0.4.0/)' Section and just follow the 'Installation' section
+  If you cannot find the export option, go to the '[Mesh2Input](Legacy_Mesh2Input)' Section and just follow the 'Installation' section
 ![Tutorial_1d](https://user-images.githubusercontent.com/58219902/179348802-ec36dda0-1386-4dd5-93ee-4b62d30243bb.png)
 
 - Choose or create an export folder, e.g., `/Users/JDoe/Simulations/RigidSpherePointSource`
@@ -61,7 +61,7 @@
 ### Post-processing
 
 - When all calculation processes are done, run *Output2HRTF* in [Matlab](http://www.mathworks.com/matlab)
-   If the script can't be executed or errors occur, check if you have done the Installation of  the '[Output2HRTF](https://sourceforge.net/p/mesh2hrtf/wiki/Output2HRTF_0.4.0/)'  section correctly
+   If the script can't be executed or errors occur, check if you have done the Installation of  the '[Output2HRTF](Legacy_Output2HRTF)' section correctly
    
 
 - Create VTK-files for visualization in [Paraview](http://www.paraview.org) by executing the following Matlab script:
@@ -126,7 +126,7 @@ When you click on 'Apply' the visualization should look like this:
 ![Tutorial_2d](https://user-images.githubusercontent.com/58219902/179348856-bae38711-e630-4ce4-bc4c-083a841be642.png)
 
 - Export files for the numerical calculation (`Info: File -> Export -> NumCalc (.inp)`)
-  If you cannot find the export option, go to the '[Mesh2Input](https://sourceforge.net/p/mesh2hrtf/wiki/Mesh2Input_0.4.0/)' Section and just follow the 'Installation' section
+  If you cannot find the export option, go to the '[Mesh2Input](Legacy_Mesh2Input)' Section and just follow the 'Installation' section
 
 - Choose or create an export folder, e.g., `/Users/JDoe/Simulations/RigidSphereVibratingElement`
 
@@ -169,7 +169,7 @@ When you click on 'Apply' the visualization should look like this:
 
 - When all calculation processes are done, run *Output2HRTF* in [Matlab](http://www.mathworks.com/matlab)
 
-If the script can't be executed or errors occur, check if you have done the Installation of the '[Output2HRTF](https://sourceforge.net/p/mesh2hrtf/wiki/Output2HRTF_0.4.0/)'  section correctly
+If the script can't be executed or errors occur, check if you have done the Installation of the '[Output2HRTF](Legacy_Output2HRTF)' section correctly
 
 
 - Create VTK-files for visualization in [Paraview](http://www.paraview.org) by executing the following Matlab script:
@@ -199,7 +199,7 @@ When you click on 'Apply' the visualization should look like this:
 
 - Open Blender
 - Either open the .blend file or import the .stl, .obj, oder .ply files  (`File -> Open` or `File -> Import -> ply`)
-   For the tutorial we use this [.blend file mesh](https://sourceforge.net/p/mesh2hrtf/wiki/Tutorials/attachment/3d_Model_uniform.blend) from Ziegelwanger et al (2015). Cite this paper when using this mesh.
+   For the tutorial we use this [.blend file mesh](https://pyfar.org/wp-content/uploads/mesh2hrtf_files/legacy_tutorial_uniform.blend) from Ziegelwanger et al (2015). Cite this paper when using this mesh.
 - Check if Rotation, Location and Scale are all set to `0`
 - Check wether the ear canal is placed on the y-axis (or Frankfurt Plane)
 - Rename the object to "Reference"
@@ -211,7 +211,7 @@ When you click on 'Apply' the visualization should look like this:
 - Assign the material `Left ear` and `Right ear` to elements within the ear canal. These will represent the microphones
 
 - Export files for the numerical calculation (`Info: File -> Export -> NumCalc (.inp)`)
-  If you cannot find the export option, go to the '[Mesh2Input](https://sourceforge.net/p/mesh2hrtf/wiki/Mesh2Input_0.4.0/)' Section and just follow the 'Installation' section
+  If you cannot find the export option, go to the '[Mesh2Input](Legacy_Mesh2Input)' Section and just follow the 'Installation' section
 
 - Choose or create an export folder, e.g., `/Users/JDoe/Simulations/UniformHRTFCalculation`
 
@@ -253,9 +253,9 @@ When you click on 'Apply' the visualization should look like this:
 
 - When all calculation processes are done, run *Output2HRTF* in [Matlab](http://www.mathworks.com/matlab)
 
-If the script can't be executed or errors occur, check if you have done the Installation of the '[Output2HRTF](https://sourceforge.net/p/mesh2hrtf/wiki/Output2HRTF_0.4.0/)'  section correctly
+If the script can't be executed or errors occur, check if you have done the Installation of the '[Output2HRTF](Legacy_Output2HRTF)'  section correctly
 
-- Now  you can use the SOFA Matlab API toolbox ( '[Output2HRTF](https://sourceforge.net/p/mesh2hrtf/wiki/Output2HRTF_0.4.0/)') to plot your HRTF using these instructions:
+- Now  you can use the SOFA Matlab API toolbox ( '[Output2HRTF](Legacy_Output2HRTF)') to plot your HRTF using these instructions:
     a) your_variable = SOFAload('EvaluationGrid.sofa');
     b) SOFAplotHRTF(your_variable, 'mode');
             you can choose from the following modes to display the HRTF:
@@ -273,7 +273,7 @@ The following image shows the energy time curve in the horzontal pane (mode = `E
 
 - Open Blender
 - Either open the .blend file or import the .stl, .obj, oder .ply files  (`File -> Open` or `File -> Import -> ply`)
-   For the tutorial we use this [.blend file mesh](https://sourceforge.net/p/mesh2hrtf/wiki/Tutorials/attachment/3d_Model_nonuniform.blend) from Ziegelwanger et al (2015). Cite this paper when using this mesh.
+   For the tutorial we use this [.blend file mesh](https://pyfar.org/wp-content/uploads/mesh2hrtf_files/legacy_tutorial_non_uniform.blend) from Ziegelwanger et al (2015). Cite this paper when using this mesh.
 - Check if Rotation, Location and Scale are all set to `0`
 - Check wether the ear canal is placed on the y-axis (or Frankfurt Plane)
 - Rename the object either to "L20000" or "R20000"
@@ -285,7 +285,7 @@ The following image shows the energy time curve in the horzontal pane (mode = `E
 - Assign the material `Left ear` or`Right ear` (depending which mesh you have) to elements within the ear canal. These will represent the microphones
 
 - Export files for the numerical calculation (`Info: File -> Export -> NumCalc (.inp)`)
-  If you cannot find the export option, go to the '[Mesh2Input](https://sourceforge.net/p/mesh2hrtf/wiki/Mesh2Input_0.4.0/)' Section and just follow the 'Installation' section
+  If you cannot find the export option, go to the '[Mesh2Input](Legacy_Mesh2Input)' Section and just follow the 'Installation' section
 
 - Choose or create an export folder, e.g., `/Users/JDoe/Simulations/NonUniformHRTFCalculation`
 
@@ -327,9 +327,9 @@ The following image shows the energy time curve in the horzontal pane (mode = `E
 
 - When all calculation processes are done, run *Output2HRTF* in [Matlab](http://www.mathworks.com/matlab)
 
-If the script can't be executed or errors occur, check if you have done the Installation of the '[Output2HRTF](https://sourceforge.net/p/mesh2hrtf/wiki/Output2HRTF_0.4.0/)'  section correctly
+If the script can't be executed or errors occur, check if you have done the Installation of the '[Output2HRTF](Legacy_Output2HRTF)'  section correctly
 
-- Now  you can use the SOFA Matlab API toolbox ( '[Output2HRTF](https://sourceforge.net/p/mesh2hrtf/wiki/Output2HRTF_0.4.0/)') to plot your HRTF using these instructions:
+- Now  you can use the SOFA Matlab API toolbox ( '[Output2HRTF](Legacy_Output2HRTF)') to plot your HRTF using these instructions:
     a) your_variable = SOFAload('EvaluationGrid.sofa');
     b) SOFAplotHRTF(your_variable, 'mode');
             you can choose from the following modes to display the HRTF:
