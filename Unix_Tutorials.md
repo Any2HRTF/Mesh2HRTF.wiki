@@ -118,8 +118,7 @@ m2h.output2hrtf('path/to/YourProjectFolder')
     -  *report_source_X.csv* - a log file for each source simulated in*NumCalc/source_x*, containing information about convergence and computation time for each frequency step. If known issues occurred, there will be a file *report_issues.txt*.
 
 - To generate VTK files for visualization in Paraview, you need to run *output2vtk* from the [Mesh2HRTF API](https://mesh2hrtf.readthedocs.io) in a next step.
-- The following files are created in *YourProjectFolder/Output2HRTF/Reference_vtk*:
-    - *frequency_step_frequency index.vtk* - SPL values on  the object mesh for each frequency that was simulated in VTK format
+- The vtk-files are exported to the folder *YourProjectFolder/Output2HRTF/vtk/*
 
 - If you want to process or delete data from multiple Mesh2HRTF projects, you can use the functions `outputs2hrtfs` and `remove_outputs` from the [Mesh2HRTF API](https://mesh2hrtf.readthedocs.io).
 
@@ -131,7 +130,7 @@ m2h.output2hrtf('path/to/YourProjectFolder')
 ### Visualization
 
 - Start [Paraview](http://www.paraview.org).
-- Load the VTK-files. They are located in */Output2HRTF/Reference_vtk* within your project folder.
+- Load the VTK-files. They are located in */Output2HRTF/vtk/* within your project folder.
 - When you click on `Apply` the visualization should look like this:
 
 <img src="https://user-images.githubusercontent.com/58219902/179231584-3c841e7d-1f3c-4ad4-a7cb-fbb73d57c4ac.png" width="50%">
