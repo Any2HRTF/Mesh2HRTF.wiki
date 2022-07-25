@@ -16,9 +16,9 @@ The Tutorial Introduction:
 
 * * * 
 
-1. [Introduction](https://github.com/Any2HRTF/Mesh2HRTF/wiki/Basic_HRTF_tutorial/#introduction)
-2. [Main Tutorial Contents](https://github.com/Any2HRTF/Mesh2HRTF/wiki/Basic_HRTF_tutorial/#main-tutorial-contents)
-3. [Additional HRTF help (SOFA Application notes)](https://github.com/Any2HRTF/Mesh2HRTF/wiki/Basic_HRTF_tutorial/#additional-hrtf-help)
+1. [Introduction](https://github.com/Any2HRTF/Mesh2HRTF/wiki/Basic_HRTF_tutorial#introduction)
+2. [Main Tutorial Contents](https://github.com/Any2HRTF/Mesh2HRTF/wiki/Basic_HRTF_tutorial#main-tutorial-contents)
+3. [Additional HRTF help (SOFA Application notes)](https://github.com/Any2HRTF/Mesh2HRTF/wiki/Basic_HRTF_tutorial#additional-hrtf-help)
 
 ## Introduction
 
@@ -86,47 +86,44 @@ This list provides a very high-level change log - **relevant only for users who 
 ### [Installation](Installation_2)
 How to install Mesh2HRTF. [Link](Installation_2)
 
-[![vid2](https://user-images.githubusercontent.com/17532214/180887500-cecfea82-1182-4545-beb9-b49abd8c4188.png)](https://www.youtube.com/watch?v=ASuyI_cPwZA&list=PL_ltVAvBZpIJQLVxkglhIaGA_NNoirEk2&index=3)
+[<img src="https://user-images.githubusercontent.com/17532214/180887500-cecfea82-1182-4545-beb9-b49abd8c4188.png" width="25%">](https://www.youtube.com/watch?v=ASuyI_cPwZA&list=PL_ltVAvBZpIJQLVxkglhIaGA_NNoirEk2&index=3)
 
 
 ### [3D scanning](Basic_tutorial_3d_scanning)
 How to 3D scan the ears and head for Mesh2HRTF. [Link](Basic_tutorial_3d_scanning)
 
-[![vid3a](https://user-images.githubusercontent.com/17532214/180888821-77f85f23-82f4-4eb8-ab45-2191633c0691.png)](https://www.youtube.com/watch?v=LUjAlIk_m3k&list=PL_ltVAvBZpIJQLVxkglhIaGA_NNoirEk2&index=4)
-[![vid3b](https://user-images.githubusercontent.com/17532214/180888835-cf887e9b-141d-4dd2-9bc6-c586cf4fad8f.png)](https://www.youtube.com/watch?v=a4g9xtLeP28&list=PL_ltVAvBZpIJQLVxkglhIaGA_NNoirEk2&index=5&t=286s)
-
-
+[<img src="https://user-images.githubusercontent.com/17532214/180888821-77f85f23-82f4-4eb8-ab45-2191633c0691.png" width="25%">](https://www.youtube.com/watch?v=LUjAlIk_m3k&list=PL_ltVAvBZpIJQLVxkglhIaGA_NNoirEk2&index=4)
+[<img src="https://user-images.githubusercontent.com/17532214/180888835-cf887e9b-141d-4dd2-9bc6-c586cf4fad8f.png" width="25%">](https://www.youtube.com/watch?v=a4g9xtLeP28&list=PL_ltVAvBZpIJQLVxkglhIaGA_NNoirEk2&index=5)
 
 ### [3D mesh clean-up and merging](Basic_3D_Mesh_cleanup_and_merging)
 How to process the raw scanned data into a complete 3D model for Mesh2HRTF. [Link](Basic_3D_Mesh_cleanup_and_merging)
 
-[![vid4a](https://user-images.githubusercontent.com/17532214/180889006-797393fc-22ef-4a62-a288-99c5a82e6fb3.png)](https://www.youtube.com/watch?v=gFnll34w8xo&list=PL_ltVAvBZpIJQLVxkglhIaGA_NNoirEk2&index=6)
-[![vid4b](https://user-images.githubusercontent.com/17532214/180889018-0c326381-22db-4e4b-8a86-df623bfa7643.png)](https://www.youtube.com/watch?v=S42MQ1kG7y0&list=PL_ltVAvBZpIJQLVxkglhIaGA_NNoirEk2&index=7)
+[<img src="https://user-images.githubusercontent.com/17532214/180889006-797393fc-22ef-4a62-a288-99c5a82e6fb3.png" width="25%">](https://www.youtube.com/watch?v=gFnll34w8xo&list=PL_ltVAvBZpIJQLVxkglhIaGA_NNoirEk2&index=6)
+[<img src="https://user-images.githubusercontent.com/17532214/180889018-0c326381-22db-4e4b-8a86-df623bfa7643.png" width="25%">](https://www.youtube.com/watch?v=S42MQ1kG7y0&list=PL_ltVAvBZpIJQLVxkglhIaGA_NNoirEk2&index=7)
 
 
 ### [3D mesh optimization](Basic_3D_optimization_and_ReMeshing)
 How to re-mesh (grade) the 3D data for the simulation. [Link](Basic_3D_optimization_and_ReMeshing)
 
-[![vid5](https://user-images.githubusercontent.com/17532214/180889101-795120ca-7b6e-448d-84e3-32896f27b7a9.png)](https://www.youtube.com/watch?v=wRvSooD0n0E&list=PL_ltVAvBZpIJQLVxkglhIaGA_NNoirEk2&index=8)
+[<img src="https://user-images.githubusercontent.com/17532214/180889101-795120ca-7b6e-448d-84e3-32896f27b7a9.png" width="25%">](https://www.youtube.com/watch?v=wRvSooD0n0E&list=PL_ltVAvBZpIJQLVxkglhIaGA_NNoirEk2&index=8)
 
 
 ### [Project Export](Basic_Project_export)
 How to generate the simulation input data and choose the right settings. [Link](Basic_Project_export)
 
-[![vid6](https://user-images.githubusercontent.com/17532214/180889297-456c09e5-721c-45a6-ac98-c2bea387f794.png)](https://www.youtube.com/watch?v=8wJaid5T0GQ&list=PL_ltVAvBZpIJQLVxkglhIaGA_NNoirEk2&index=9)
+[<img src="https://user-images.githubusercontent.com/17532214/180889297-456c09e5-721c-45a6-ac98-c2bea387f794.png" width="25%">](https://www.youtube.com/watch?v=8wJaid5T0GQ&list=PL_ltVAvBZpIJQLVxkglhIaGA_NNoirEk2&index=9)
 
 
 ### [The HRTF Simulation](Basic_HRTF_NumCalc_Simulation)
 How to run the simulation (which can load one or more computers for many hours). [Link](Basic_HRTF_NumCalc_Simulation)
 
-[![vid7](https://user-images.githubusercontent.com/17532214/180889337-933fd176-0339-43eb-a8f9-0561822aba53.png)](https://www.youtube.com/watch?v=AVcPBrZ0rLQ&list=PL_ltVAvBZpIJQLVxkglhIaGA_NNoirEk2&index=10)
+[<img src="https://user-images.githubusercontent.com/17532214/180889337-933fd176-0339-43eb-a8f9-0561822aba53.png" width="25%">](https://www.youtube.com/watch?v=AVcPBrZ0rLQ&list=PL_ltVAvBZpIJQLVxkglhIaGA_NNoirEk2&index=10)
 
 
 ### [SOFA file export](Basic_HRTF_post_processing)
 How to run post-processing to generate the HRTF and HRIR .sofa files out of the raw simulation results. [Link](Basic_HRTF_post_processing)
 
-
-[![vid8](https://user-images.githubusercontent.com/17532214/180889360-8e2878fe-5118-4d63-996e-97b0386dec00.png)](https://www.youtube.com/watch?v=-DRuF0DOtbs&list=PL_ltVAvBZpIJQLVxkglhIaGA_NNoirEk2&index=11)
+[<img src="https://user-images.githubusercontent.com/17532214/180889360-8e2878fe-5118-4d63-996e-97b0386dec00.png" width="25%">](https://www.youtube.com/watch?v=-DRuF0DOtbs&list=PL_ltVAvBZpIJQLVxkglhIaGA_NNoirEk2&index=11)
 
 
 **After this step you will have your individual HRTF.**
