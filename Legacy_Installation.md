@@ -1,8 +1,8 @@
-#Installation instructions
+# Installation instructions
 
-Download the latest version of Mesh2HRTF from [SourceForge](http://sourceforge.net/projects/mesh2hrtf/files)
+Download Mesh2HRTF version 0.5 or below from [GitHub](https://github.com/Any2HRTF/Mesh2HRTF/releases)
 
-##Mesh2Input
+## Mesh2Input
 
 Requirements: [Blender](http://www.blender.org) (all versions 2.7x, not compatible with versions 2.8x)
 
