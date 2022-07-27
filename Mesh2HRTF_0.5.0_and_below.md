@@ -6,3 +6,5 @@ It is not recommended to use Mesh2HRTF versions 0.5.0 and below. The following d
 **[[Legacy_tutorials]]**
 
 **[[Legacy_Most_Common_Errors]]**
+
+**[[Legacy_Mesh_Grading_With_Open_Flipper]]**
