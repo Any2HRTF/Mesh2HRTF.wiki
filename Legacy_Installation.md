@@ -13,10 +13,8 @@ Requirements: [Blender](http://www.blender.org) (all versions 2.7x, not compatib
 
 ## NumCalc
 
+- Compile NumCalc by running `make` in *NumCalc/Source*
 - Add *NumCalc* to your program path
-- Open *startNumCalc*
-- Adjust the script to your setup
-- Add *startNumCalc* to your program path
 
 ## Output2HRTF
 
