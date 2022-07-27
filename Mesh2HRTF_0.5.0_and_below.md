@@ -4,3 +4,5 @@ It is not recommended to use Mesh2HRTF versions 0.5.0 and below. The following d
 **[[Legacy_structure]]**
 
 **[[Legacy_tutorials]]**
+
+**[[Legacy_Most_Common_Errors]]**
