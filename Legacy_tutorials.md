@@ -1,3 +1,7 @@
+## Install Mesh2HRTF
+
+Follow the steps described [here](Legacy_Installation)
+
 ## Scattering from a rigid sphere by a point source
 
 ### Pre-processing
