@@ -26,14 +26,14 @@ Mesh2HRTF works in three steps:
 [Mesh2HRTF Structure](Mesh2HRTF_Source_Code) - understand the files and folders of Mesh2HRTF
 
 # In Depth Knowledge
-[Evaluation grids](Evaluation_grids)
+[Evaluation grids](Evaluation_grids) - defined source positions at which the HRTFs are calculated
 
-[Mesh grading](Mesh_grading)
+[Mesh grading](Mesh_grading) - re-meshing to speed up the numerical HRTF calculation
 
-[Mesh preparation](Preparing_the_mesh)
+[Mesh preparation](Preparing_the_mesh) - requirements for the numerical HRTF calculation
 
 [NumCalc](NumCalc) - the numerical core of Mesh2HRTF
 
-[Output File Structure](Output_File_Structure)
+[Output File Structure](Output_File_Structure) - structure of the NumCalc output files
 
-[Structure of NC.inp](Structure_of_NC.inp)
+[Structure of NC.inp](Structure_of_NC.inp) - structure of the NumCalc input file
