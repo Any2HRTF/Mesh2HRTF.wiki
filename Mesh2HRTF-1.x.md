@@ -1,9 +1,9 @@
 # Mesh2HRTF Workflow
 
 Mesh2HRTF works in three steps:
-1. Mesh2Input: Prepare the project with the 3D mesh and parameters for numerical calculations. Most of the preparation can be done with [Blender](https://blender.org).
-2. NumCalc: Run the numerical calculation, which processes the input and generates the ouput data.
-3. Output2HRTF: Post-process the output data and save them as HRTFs and HRIRs by means of [SOFA files](https://sofaconventions.org). Most of the post-processing can be done with the [Mesh2HRTF API](Mesh2HRTF_API).
+1. **Mesh2Input**: Prepare the project with the 3D mesh and parameters for numerical calculations. Most of the preparation can be done with [Blender](https://blender.org).
+2. **NumCalc**: Run the numerical calculation, which processes the input and generates the ouput data.
+3. **Output2HRTF**: Post-process the output data and save them as HRTFs and HRIRs by means of [SOFA files](https://sofaconventions.org). Most of the post-processing can be done with the [Mesh2HRTF API](Mesh2HRTF_API).
 
 # Getting started
 
@@ -32,7 +32,7 @@ Mesh2HRTF works in three steps:
 
 [Mesh preparation](Preparing_the_mesh)
 
-[NumCalc](NumCalc): the numerical core of Mesh2HRTF
+[NumCalc](NumCalc) - the numerical core of Mesh2HRTF
 
 [Output File Structure](Output_File_Structure)
 
