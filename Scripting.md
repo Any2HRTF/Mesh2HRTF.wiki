@@ -37,7 +37,7 @@ Now, instead of using the export window, you can copy and adjust the following s
 import bpy  # this imports the Blender Python API that is available from within Blender
 
 # save Mesh2HRTF project ----------------------------------
-bpy.ops.export_mesh2hrtf.inp(
+bpy.ops.mesh2input.inp(
     title="Scattering from a rigid sphere by a point source",
     method="ML-FMM BEM",
     sourceType = "Point source",

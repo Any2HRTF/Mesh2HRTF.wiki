@@ -69,7 +69,7 @@ If you are currently doing the 'Scripting Blender' tutorial, [go back](https://g
     + `Pictures: False`
     + `Reference: False`
     + `Compute HRIRs: False`
-    + `Unit: m`  
+    + `Unit: m`
     + `c: 343.18`
     + `rho: 1.1839`
     + `Evaluation Grids Name: PlaneHorizontal`
@@ -117,13 +117,13 @@ m2h.output2hrtf('path/to/YourProjectFolder')
     -   *ObjectMesh_Reference.npz* - the pressure on the 3D mesh as numpy arrays.
     -  *report_source_X.csv* - a log file for each source simulated in*NumCalc/source_x*, containing information about convergence and computation time for each frequency step. If known issues occurred, there will be a file *report_issues.txt*.
 
-- To generate VTK files for visualization in Paraview, you need to run *output2vtk* from the [Mesh2HRTF API](https://mesh2hrtf.readthedocs.io) in a next step.
+- To generate VTK files for visualization in Paraview, you need to run *export_vtk* from the [Mesh2HRTF API](https://mesh2hrtf.readthedocs.io) in a next step.
 - The vtk-files are exported to the folder *YourProjectFolder/Output2HRTF/vtk/*
 
-- If you want to process or delete data from multiple Mesh2HRTF projects, you can use the functions `outputs2hrtfs` and `remove_outputs` from the [Mesh2HRTF API](https://mesh2hrtf.readthedocs.io).
+- If you want to process or delete data from multiple Mesh2HRTF projects, you can use the functions `process_multiple_outputs2hrtf` and `remove_outputs` from the [Mesh2HRTF API](https://mesh2hrtf.readthedocs.io).
 
 - If you are currently doing the 'Non-rigid boundary conditions' tutorial, [go back](https://github.com/Any2HRTF/Mesh2HRTF/wiki/Unix_Tutorials#numerical-calculation-and-post-processing-1).
-- If you are working on the 'HRTF' tutorial, [go back](https://github.com/Any2HRTF/Mesh2HRTF/wiki/Unix_Tutorials#numerical-calculation-and-post-processing-2).   
+- If you are working on the 'HRTF' tutorial, [go back](https://github.com/Any2HRTF/Mesh2HRTF/wiki/Unix_Tutorials#numerical-calculation-and-post-processing-2).
 
 <div id="rig-visu"></div>
 
@@ -195,7 +195,7 @@ The complete materials list looks like this:
     + `Pictures: False`
     + `Reference: False`
     + `Compute HRIRs: False`
-    + `Unit: m`  
+    + `Unit: m`
     + `c: 343.18`
     + `rho: 1.1839`
     + `Evaluation Grids Name: ARI`
@@ -248,7 +248,7 @@ This tutorial introduces the use of materials to define admittance boundary cond
     + Assign it to the entire Ico Sphere.
 [[img src=boundary_02_material.png width="30%"]]
 <img src="https://user-images.githubusercontent.com/58219902/179251945-8d2eaf5e-e7d6-42fc-af8d-aba08430c44c.png" width="30%">
- 
+
 This workflow can be used to assign arbitrary materials to a mesh and material data can be written with the function `write_boundary_condition` from the [Mesh2HRTF API](Mesh2HRTF_API).
 
 ### Project export
@@ -260,7 +260,7 @@ This workflow can be used to assign arbitrary materials to a mesh and material d
     + `Pictures: False`
     + `Reference: False`
     + `Compute HRIRs: False`
-    + `Unit: m`  
+    + `Unit: m`
     + `c: 343.18`
     + `rho: 1.1839`
     + `Evaluation Grids Name: PlaneHorizontal`
@@ -292,7 +292,7 @@ This workflow can be used to assign arbitrary materials to a mesh and material d
 <div id="hrtf-title"></div>
 
 # HRTF tutorial
-This tutorial covers the calculation of a head-related transfer function based on a head-shaped mesh and a volume velocity sources at the blocked ear channel entrances. 
+This tutorial covers the calculation of a head-related transfer function based on a head-shaped mesh and a volume velocity sources at the blocked ear channel entrances.
 
 ### Pre-processing
 - Open this [blender project](https://pyfar.org/wp-content/uploads/mesh2hrtf_files/unix_tutorials_hrtf.blend).
