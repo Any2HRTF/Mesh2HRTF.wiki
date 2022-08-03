@@ -2,7 +2,7 @@ Mesh grading refers to Mesh2HRTF specific remeshing algorithms for a head (and t
 
 
 ## Hybrid mesh grading using the Polygon Mesh Processing (PMP)
-The remeshing is done based on the distance to the ear and the local mesh curvature. The code can be found in the [Tools folder](https://github.com/Any2HRTF/Mesh2HRTF/tree/master/mesh2hrtf/Tools/MeshManipulation) and details on the method are found in the paper [Curvature-adaptive mesh grading for numerical approximation of head-related transfer functions](https://www.researchgate.net/profile/Fabian-Brinkmann/publication/356264260_Curvature-adaptive_mesh_grading_for_numerical_approximation_of_head-related_transfer_functions/links/6193d2533068c54fa5f144db/Curvature-adaptive-mesh-grading-for-numerical-approximation-of-head-related-transfer-functions.pdf).
+The remeshing is done based on the distance to the ear and the local mesh curvature. The code can be found in the [Mesh2Input folder](https://github.com/Any2HRTF/Mesh2HRTF/tree/master/mesh2hrtf/Mesh2Input/MeshManipulation) and details on the method are found in the paper [Curvature-adaptive mesh grading for numerical approximation of head-related transfer functions](https://www.researchgate.net/profile/Fabian-Brinkmann/publication/356264260_Curvature-adaptive_mesh_grading_for_numerical_approximation_of_head-related_transfer_functions/links/6193d2533068c54fa5f144db/Curvature-adaptive-mesh-grading-for-numerical-approximation-of-head-related-transfer-functions.pdf).
 
 ## Distance based mesh grading
 In this case the remeshing is done only based on the distance to the ear. The above method slightly outperforms this initial remeshing approach and the remeshing is considerably faster. Here is how to use distance based mesh grading:

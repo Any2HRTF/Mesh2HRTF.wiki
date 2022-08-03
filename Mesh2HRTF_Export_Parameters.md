@@ -21,7 +21,7 @@ This selects the kind of Boundary Element Method (BEM) that is used for numerica
 This defines the acoustic source that is used to generate the sound field. Please note that numerical HRTF simulations exploit the concept of acoustic reciprocity to speed up the simulation. This means that the positions of sources and receivers are interchanged. In most acoustic HRTF measurements, the receiver (microphone) is located in the ear of the test subject and the sources are surrounding it. In most numerical simulations, the source is located in the ear of the test subject (3D mesh) and the receivers (termed *EvaluationGrid* in Mesh2HRTF) are surrounding it. Reciprocity is used, because only one simulation is needed to calculate the sound field of a source at an arbitrary number of receiver positions. However, N simulations are needed to calculate the sound field of N sources at a single receiver position.
 
 **Both ears:**
-In this case a velocity boundary condition is assigned to the faces of the mesh that were assigned to the materials 'Left ear' and 'Right ear'. This can be thought of as if these elements vibrate like a loudspeaker to radiate sound. Note that multiple elements in the mesh can be assigned to the materials 'Left ear' and 'Right ear'. 
+In this case a velocity boundary condition is assigned to the faces of the mesh that were assigned to the materials 'Left ear' and 'Right ear'. This can be thought of as if these elements vibrate like a loudspeaker to radiate sound. Note that multiple elements in the mesh can be assigned to the materials 'Left ear' and 'Right ear'.
 Mesh elements with user assigned material 'Left ear' and 'Right ear' act as the source and corresponding subfolders 'source_1' and 'source_2' are created in the 'NumCalc' folder upon project export. The left and right ear responses need to be calculated in separate *NumCalc* instances and can then later be combined into one .sofa file using `merge_sofa_files` from the Python API.
 
 **Left ear:**
@@ -30,14 +30,14 @@ Like 'Both ears', but only mesh elements with user assigned material 'Left ear' 
 **Right ear:**
 Like 'Both ears', but only mesh elements with user assigned material 'Right ear' act as the source, resulting in only one subfolder 'source_1'.
 
-**Point source:** 
+**Point source:**
 This uses the analytical expression of an ideal point source to generate the sound field. The position of the point source is defined by a `Point` light object in Blender as shown in this [tutorial](https://github.com/Any2HRTF/Mesh2HRTF/wiki/Unix_Tutorials#scattering-from-a-rigid-sphere). Because the point source can be placed anywhere, it can be used for reciprocal simulations (by placing it in the ear) and for non-reciprocal simulations (by placing it somewhere else). Coordinates are taken from user placed point light named 'Point source' in the Blender scene.
 
 **Plane wave:**
 This uses the analytical expression of an ideal plane wave to generate the sound field. To designate the direction of travel of the wave in the Blender scene, coordinates of its normal vector are defined through the location (not rotation) of the user placed area light named 'Plane wave'.
 
 ### Mesh2HRTF path
-This tells Blender where your mesh2hrtf folder. This is the folder containing the sub-folders Tools, NumCalc, and Output2HRTF (e.g., 'SomeDrive/Users/PeterPan/Mesh2HRTF/mesh2hrtf')
+This tells Blender where your mesh2hrtf folder. This is the folder containing the sub-folders Mesh2Input, NumCalc, and Output2HRTF (e.g., 'SomeDrive/Users/PeterPan/Mesh2HRTF/mesh2hrtf')
 
 ### Pictures
 If this box is checked, Pictures of your scene will be rendered and saved upon project export. Note that this increases the export time.
@@ -59,7 +59,7 @@ If this is checked, the HRIRs will be saved as a SOFA file inside 'YourProjectFo
 
 # Constants
 ### Unit
-This tells Mesh2HRTF, if the unit of your scene/project is millimeters (mm) or meters (m). If the unit is millimeters, the ear channels should be located approximately at y-coordinates of +/- 66 mm. If the unit is meters, they should be located at approx. +/- 0.066 m. 
+This tells Mesh2HRTF, if the unit of your scene/project is millimeters (mm) or meters (m). If the unit is millimeters, the ear channels should be located approximately at y-coordinates of +/- 66 mm. If the unit is meters, they should be located at approx. +/- 0.066 m.
 
 ### c (m/s)
 The speed of sound in meters per second that is used for the numerical simulation.
@@ -70,7 +70,7 @@ The density of air in kg per cubic meters that is used for the numerical simulat
 # Evaluation Grids
 This tells Mesh2HRTF for which evaluation grids the HRTF should be simulated. This would refer to the source positions in an acoustic measurement. There are two ways of defining evaluation grids.
 
-1. The grids that are included in 'Mesh2HRTF/mesh2hrtf/Tools/EvaluationGrids' can be used by the name of the containing folder. E.g. 'Default' uses the grid  'Mesh2HRTF/mesh2hrtf/Tools/EvaluationGrids/Data/Default'.
+1. The grids that are included in 'Mesh2HRTF/mesh2hrtf/Mesh2Input/EvaluationGrids' can be used by the name of the containing folder. E.g. 'Default' uses the grid  'Mesh2HRTF/mesh2hrtf/Mesh2Input/EvaluationGrids/Data/Default'.
 2. Full paths to any folder containing an evaluation grid can be used, e.g., /SomeDrive/SuperCustumEvalGrid'.
 
 Multiple evaluation grids can be separated by semi colons (';'). Custom evaluation grids can be generated with the function `write_evaluationgrid` from the [[Mesh2HRTF_API]].

@@ -12,10 +12,10 @@ To achieve this you can use *Remove Doubles* in Blender (and increasing the merg
 You can either fill them manually or use the *Mesh: 3D printing* add-on, which you first need to add in the User Preferences. Then simply click *Make Manifold* and all the holes should be filled with triangles.
 
 5. **Center the mesh.**
-The interaural center should be in the origin of coordinates. The interaural axis should coincide with the y-axis. The head should view in positive x-direction. The alignment can be done semi-automatically with the Blender AddOn *CenterHead.py* located in the *[Tools folder](https://github.com/Any2HRTF/Mesh2HRTF/tree/master/mesh2hrtf/Tools)*.
+The interaural center should be in the origin of coordinates. The interaural axis should coincide with the y-axis. The head should view in positive x-direction. The alignment can be done semi-automatically with the Blender AddOn *CenterHead.py* located in the *[Mesh2Input folder](https://github.com/Any2HRTF/Mesh2HRTF/tree/master/mesh2hrtf/Mesh2Input)*.
 
 6. **The mesh should have regular triangles and smooth transitions between small and large triangles.**
-The is best achieved through remeshing (also termed mesh grading) and there are two algorithms specifically tailored to Mesh2HRTF in the *[Tools folder](https://github.com/Any2HRTF/Mesh2HRTF/tree/master/mesh2hrtf/Tools)*
+The is best achieved through remeshing (also termed mesh grading) and there are two algorithms specifically tailored to Mesh2HRTF in the *[Mesh2Input folder](https://github.com/Any2HRTF/Mesh2HRTF/tree/master/mesh2hrtf/Mesh2Input)*
 
 7. **Assigning the materials.**
-If you are using the source types 'Both ears', 'Left ear', or 'Right ear', you need to assign the materials 'Skin', 'Left ear', and 'Right ear' to the mesh. An initial assignment can be done automatically with the BlenderAddon *AssignMaterials.py* located in the *[Tools folder](https://github.com/Any2HRTF/Mesh2HRTF/tree/master/mesh2hrtf/Tools)*.
+If you are using the source types 'Both ears', 'Left ear', or 'Right ear', you need to assign the materials 'Skin', 'Left ear', and 'Right ear' to the mesh. An initial assignment can be done automatically with the BlenderAddon *AssignMaterials.py* located in the *[Mesh2Input folder](https://github.com/Any2HRTF/Mesh2HRTF/tree/master/mesh2hrtf/Mesh2Input)*.
