@@ -1,6 +1,6 @@
 The Mesh2HRTF project folder is generated upon Blender export (cf. [Tutorials](Tutorials)). The project folder contains all information needed to execute and adapt your HRTF simulation as well as do post-processing.
 
-<img src="https://user-images.githubusercontent.com/58219902/179196933-865bcbfe-83ad-480a-8879-b577b1cbfbc8.png" width="75%">
+<img src="https://user-images.githubusercontent.com/58219902/182912008-ed13a956-7fd8-4303-9901-c5bfd9891946.png" width="75%">
 
 It consists of the following files:
 
