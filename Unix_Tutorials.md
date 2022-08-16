@@ -8,7 +8,7 @@ The following tutorials show how to use Mesh2HRTF. If you are new to Mesh2HRTF i
 
 [**HRTF tutorial**](https://github.com/Any2HRTF/Mesh2HRTF/wiki/Unix_Tutorials#hrtf-tutorial)
 
-[**Scripting Mesh2HRTF**](https://github.com/Any2HRTF/Mesh2HRTF/wiki/Unix_Tutorials#scripting-mesh2hrtf)
+[**Scripting Mesh2HRTF**](https://github.com/Any2HRTF/Mesh2HRTF/wiki/Scripting)
 
 <div id="rig-title"></div>
 
