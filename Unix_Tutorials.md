@@ -328,7 +328,7 @@ This tutorial covers the calculation of a head-related transfer function based o
     + `c: 343.18`
     + `rho: 1.1839`
     + `Unit: mm`
-    + `Evaluation Grids: ARI`
+    + `Evaluation Grids: Default`
     + `Materials Path(s): None`
     + `Min. frequency: 100`
     + `Max. frequency: 16000`
