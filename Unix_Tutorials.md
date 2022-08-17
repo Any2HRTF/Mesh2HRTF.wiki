@@ -198,7 +198,7 @@ The complete materials list looks like this:
     + `Unit: m`
     + `c: 343.18`
     + `rho: 1.1839`
-    + `Evaluation Grids Name: ARI`
+    + `Evaluation Grids Name: Default`
     + `Materials Path(s): None`
     + `Min. frequency: 1000`
     + `Max. frequency: 16000`
