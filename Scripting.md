@@ -8,20 +8,23 @@ This will open the Blender file *yourBlenderProject* and run the Python script *
 
 In both cases the [Blender Python API](https://docs.blender.org/api/current/index.html) can be used to automate everything that was done manually in the [[Tutorials]]: Importing meshes, creating and assigning materials, exporting Mesh2HRTF projects, installing or removing Blender AddOns, and more. Because it is more illustrative, we show how to export a Mesh2HRTF project using the second way.
 
-### Scripting Blender
-- Open Blender (We are using [the first tutorial](https://github.com/Any2HRTF/Mesh2HRTF/wiki/Unix_Tutorials#scattering-from-a-rigid-sphere) as an example project here.)
+## Scripting Blender
+- Open Blender
 - Open a new text editor window:
     + Move the cursor to the bottom right corner of the main *3D Viewport* window.
     + It becomes a Plus shape.
 <img src="https://user-images.githubusercontent.com/58219902/179304589-209f0dda-289e-43c5-9542-81779b5b8511.png" width="50%">
 
     + Click and pull to the left, opening a second *3D Viewport* window.
-<img src="https://user-images.githubusercontent.com/58219902/179304638-336b8f5b-6bda-4aa5-a9b7-fa66f86c211e.png" width="80%">
 
-    + In the settings at the top, change this to *Text Editor*.
-<img src="https://user-images.githubusercontent.com/58219902/179304678-154fd9d1-037a-4bce-9dc7-5bb2050904ee.png" width="50%">
+<img src="https://user-images.githubusercontent.com/58219902/185203244-0c85abeb-14e3-4227-a4fe-fad48aa55531.png" width="80%">
+
+    + In the settings at the top, change this to _Text Editor_.
+
+<img src="https://user-images.githubusercontent.com/58219902/185203437-e9ebef66-d587-4a17-a79d-f4cfd0f65a10.png" width="50%">
 
 - Now your screen should look something like this:
+
 <img src="https://user-images.githubusercontent.com/58219902/179304717-eb7ad689-aa44-4ac6-922f-a77bd37944f6.png" width="80%">
 
 - Press `New` at the top of the text editor to open an empty text console.
@@ -57,7 +60,7 @@ Press the `"Play"` button at the top of the text editor to execute the script. T
 
 **Note:** The variables *speedOfSound* and *densityOfMedium* are string representations of the numbers. This was done in order to avoid rounding errors due to limited precision in Blender.
 
-### Enabling Python Tooltips
+## Enabling Python Tooltips
 
 Python tooltips are a quick way to find the required Python commands to script an action in Blender.
 
