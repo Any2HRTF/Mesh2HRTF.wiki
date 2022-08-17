@@ -8,7 +8,7 @@ This will open the Blender file *yourBlenderProject* and run the Python script *
 
 In both cases the [Blender Python API](https://docs.blender.org/api/current/index.html) can be used to automate everything that was done manually in the [[Tutorials]]: Importing meshes, creating and assigning materials, exporting Mesh2HRTF projects, installing or removing Blender AddOns, and more. Because it is more illustrative, we show how to export a Mesh2HRTF project using the second way.
 
-### Set-up
+### Scripting Blender
 - Open Blender (We are using [the first tutorial](https://github.com/Any2HRTF/Mesh2HRTF/wiki/Unix_Tutorials#scattering-from-a-rigid-sphere) as an example project here.)
 - Open a new text editor window:
     + Move the cursor to the bottom right corner of the main *3D Viewport* window.
@@ -25,11 +25,6 @@ In both cases the [Blender Python API](https://docs.blender.org/api/current/inde
 <img src="https://user-images.githubusercontent.com/58219902/179304717-eb7ad689-aa44-4ac6-922f-a77bd37944f6.png" width="80%">
 
 - Press `New` at the top of the text editor to open an empty text console.
-- Enable Python Tooltips to see the required commands from the Blender Python API (`Edit -> Preferences -> Interface -> Display`).
-<img src="https://user-images.githubusercontent.com/58219902/179304745-64c79911-f250-4312-ac6b-f3b91d540772.png" width="50%">
-
-- This way a Python command will be displayed for each scriptable element when hovering the cursor over it. For example like this:
-<img src="https://user-images.githubusercontent.com/58219902/179304764-9207a1c1-cfec-44d4-8ee3-54d749d80e58.png" width="30%">)
 
 ### Export
 Now, instead of using the export window, you can copy and adjust the following script into the text editor.
@@ -61,3 +56,13 @@ bpy.ops.mesh2input.inp(
 Press the `"Play"` button at the top of the text editor to execute the script. This alternative method triggers the exact same export routine described in first tutorial.
 
 **Note:** The variables *speedOfSound* and *densityOfMedium* are string representations of the numbers. This was done in order to avoid rounding errors due to limited precision in Blender.
+
+### Enabling Python Tooltips
+
+Python tooltips are a quick way to find the required Python commands to script an action in Blender.
+
+- Python Tooltips are enabled in the settings menue (`Edit -> Preferences -> Interface -> Display`).
+<img src="https://user-images.githubusercontent.com/58219902/179304745-64c79911-f250-4312-ac6b-f3b91d540772.png" width="50%">
+
+- Once enabled, the Python command will be displayed for each scriptable element when hovering the cursor over it. For example like this:
+<img src="https://user-images.githubusercontent.com/58219902/179304764-9207a1c1-cfec-44d4-8ee3-54d749d80e58.png" width="30%">)
