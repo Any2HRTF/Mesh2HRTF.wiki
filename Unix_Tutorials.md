@@ -2,7 +2,7 @@ The following tutorials show how to use Mesh2HRTF. If you are new to Mesh2HRTF i
 
 [**Scattering from a rigid sphere**](https://github.com/Any2HRTF/Mesh2HRTF/wiki/Unix_Tutorials#scattering-from-a-rigid-sphere)
 
-[**Radiation from an active vibrating element in a rigid sphere**](https://github.com/Any2HRTF/Mesh2HRTF/wiki/Unix_Tutorials#radiation-from-an-active-vibrating-element-in-a-rigid-sphere)
+[**Radiation from a vibrating element on a rigid sphere**](https://github.com/Any2HRTF/Mesh2HRTF/wiki/Unix_Tutorials#radiation-from-a-vibrating-element-on-a-rigid-sphere)
 
 [**Simulations with non-rigid boundary conditions**](https://github.com/Any2HRTF/Mesh2HRTF/wiki/Unix_Tutorials#simulations-with-non-rigid-boundary-conditions)
 
@@ -143,7 +143,7 @@ m2h.output2hrtf('path/to/YourProjectFolder')
 
 
 
-# Radiation from an active vibrating element in a rigid sphere
+# Radiation from a vibrating element on a rigid sphere
 
 This tutorial covers the usage of material definitions on a rigid sphere to define a volume velocity sound source (think of it as an vibrating element in the mesh) and calculate the resulting sound pressure distribution on the sphere.
 
