@@ -223,7 +223,7 @@ In total the data-set for one person should contain about 9-24 STL files before 
 	
 One dataset can require over 10GB of storage on the device. You can re-name each scan file in the app. To copy data to a PC each scan must be first “exported to STL”. There are several methods to transfer files, but connecting device via iTunes should work for everyone.
 
-The reason for multiple takes (repeating the same scan several times) is because – usually the 1st take gets corrupt due to operator errors or subject not yet being in a good position. As for the other 2-3 takes there are always a risks that something goes wrong even with a perfect 3D scanner. You will be happy to have several takes to choose from for pre-processing.
+The reason for multiple takes (repeating the same scan several times) is because – usually the 1st take gets corrupt due to operator errors or subject not yet being steady and calm. As for the other 2-3 takes there are always risks that something goes wrong even with a "perfect 3D scanner". You will be happy to have several takes to choose from for pre-processing.
 
 
 ### More Tips
