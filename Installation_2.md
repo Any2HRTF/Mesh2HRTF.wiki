@@ -1,12 +1,8 @@
 # Mesh2HRTF installation in Windows (and Linux/Mac)
-**WARNING:**  | 
-  ------------- | 
- This Tutorial is valid ONLY for [Mesh2HRTF files from 2022-06-23](https://github.com/Any2HRTF/Mesh2HRTF/tree/f56a6f39998bb1ef542f1b8776491b5550b3dbd8). Update for the 1.0 version will be made closer to the release.  |
-
 
 ------------------------------------------------------------  | Part of the the [Complete Beginner’s tutorial](Basic_HRTF_tutorial) | ------------------------------------------------------------
 ---------- | ---------- | ---------- 
-Previous <<< [tutorial introduction](Basic_HRTF_tutorial)      | last updated in 2022-06-23      | Next >>> [3D scanning](Basic_tutorial_3d_scanning)      
+Previous <<< [tutorial introduction](Basic_HRTF_tutorial)      | last updated in 2022-08-26      | Next >>> [3D scanning](Basic_tutorial_3d_scanning)      
 
 Video version of this tutorial:
 
@@ -17,12 +13,10 @@ Video version of this tutorial:
 **Note:** these instructions are primarily **focused on Windows **(**but should work great for Linux / Mac as well**). Most of the steps are equally applicable to Linux and Max as well, **However, Windows is not the main Mesh2HRTF platform** and gets only limited development team support.
 The **main instructions can be found here:** [Installation] and cover the primary Linux and Mac OS platforms.  
 
-[TOC]
-
 ## Downloads and pre-requisites
 To run common Mesh2HRTF workflows (as needed for this [Complete Beginner’s tutorial](Basic_HRTF_tutorial)) you need to:
 
-1. [Download Mesh2HRTF code](https://github.com/Any2HRTF/Mesh2HRTF/tree/f56a6f39998bb1ef542f1b8776491b5550b3dbd8) from GitHub by clicking on `Code ==> Download ZIP` and unpacking the zip file. Alternatively (for advanced users), clone the git repository to be able to use Git for fetching future updates. 
+1. [Download Mesh2HRTF code](https://github.com/Any2HRTF/Mesh2HRTF/tree/develop) from GitHub by clicking on `Code ==> Download ZIP` and unpacking the zip file. Alternatively (for advanced users), clone the git repository to be able to use Git for fetching future updates. 
 
     * <img src="https://user-images.githubusercontent.com/17532214/181055158-08d469ed-3b17-4d8b-be0b-ba4fa62bc15e.png" width="20%"> Mesh2HRTF software has been moved to [GitHub](https://github.com/Any2HRTF/Mesh2HRTF/tree/f56a6f39998bb1ef542f1b8776491b5550b3dbd8). Previously the code was hosted on [SourceForge](https://sourceforge.net/p/mesh2hrtf/git/). 
     * At this moment, the `master` branch is NOT up-to-date and is no longer supported and the final v1.0 is not yet released.
@@ -93,16 +87,13 @@ The downside is that Anaconda **creates a Lot of files** in your `C:\Users\%user
 ### mesh2hrtf Python package installation
 This is a *continuation* of Python installation from either Direct or Anaconda Python installation.
 
-1. *For a computer that will Run simulations:* Type `pip install psutil` to install prerequisite to run "NumCalcManager.py".
-	* Note that to only run simulations using "NumCalcManager.py" this is the only command you need. There is no need to install the complete "mesh2hrtf" package and no need to have main Mesh2HRTF directory on a simulation-only computer.
-	* Note, this command can be executed from any current directory, as it only installs additional common software from the Internet into your Python environment.
-	* Fail-safe approach, ONLY in case you get an error that “pip is not recognized as a command":
-		* In the command line type `python` or `python3` to open Python.
-		* Then type `import pip`, followed by `pip.main(['install', 'psutil'])`.
-		* Now if you enter `import psutil` you should not get any errors and you are done (maybe you will need to re-start the Python to see the effect).
-2. *For a computer that will post-process Mesh2HRTF projects:* Type `pip install -e . ` to Install mesh2hrtf Python package using pip (into the current Python environment). It will install all external Python dependencies and the mesh2hrtf Python package that generates final SOFA files ([Output2HRTF](Output2HRTF)).  
+1. Type `pip install -e . ` to Install mesh2hrtf Python package using pip (into the current Python environment). It will install all external Python dependencies and the mesh2hrtf Python package that generates final SOFA files ([Output2HRTF](Output2HRTF)).  
 	* Note that the `-e` option will make changes in Mesh2HRTF Python files immediately available. This is helpful if you download updates or make your own changes to the code. If you do not want this, omit this option.
 	* Remember that this command must be executed in a command-line from the folder containing mesh2HRTF “setup.py” file. (Do not run this inside Python)
+	* note: this Python installation is necessary for any computers that will Run simulations using the recommended "manage_numcalc_script.py" or be used for Python Post-processing of Mesh2HRTF projects.
+
+2. <img src="https://user-images.githubusercontent.com/17532214/181055158-08d469ed-3b17-4d8b-be0b-ba4fa62bc15e.png" width="20%"> manual installation of "pip install psutil" is no longer need.
+
 3. Done.
 
 
@@ -116,22 +107,22 @@ in case you want to interactively debug your changes.
 * * * 
 
 ## Configure Blender to create Mesh2HRTF projects
-[Mesh2Input](Mesh2Input) module is used to export Mesh2HRTF projects from Blender.
+The special mesh2input Add-in is used to generate input data for Mesh2HRTF simulation projects from Blender.
 
+<img src="https://user-images.githubusercontent.com/17532214/181055158-08d469ed-3b17-4d8b-be0b-ba4fa62bc15e.png" width="20%"> "exportMesh2HRTF.py" was renamed to "mesh2input.py" in the release version (still the same thing).
 
 
 1. Start [Blender](http://www.blender.org)
     * (Note: If you are running Linux, you can run Blender without installing, just by extracting the archive and running the command `./blender` inside the directory.)
 
 3. Go to `Edit -> Preferences -> Add-ons -> Install...`
-4. Select the `exportMesh2HRTF.py` file which is located in for example: *path/to/your/mesh2hrtf-git/mesh2hrtf/Mesh2Input/exportMesh2HRTF.py*
+4. Select the `mesh2input.py` file which is located in for example: *path/to/your/mesh2hrtf-git/mesh2hrtf/Mesh2Input/mesh2input.py*
 5. press Install `Install Add-on` to install it.
-6. Now find the addon in the list by typing for example `mesh2` in the search field
-7. Make sure you Tick the checkbox to enable the add-on "Import-Export Mesh2HRTF"
+6. Make sure you Tick the checkbox to enable the add-on "Import-Export Mesh2HRTF"
 	* Note: if you expand the information, you can see the *complete path where the script is now located*. (Blender will always use this copy of the script. If you need to update or modify "exportMesh2HRTF.py" script, you can either replace the Blender's copy by a new version manually or install the Add-on again)
-8. Done. (If you go to `File -> Export` you should now see an option `Mesh2HRTF`)
+7. Done. (If you go to `File -> Export` you should now see an option `Mesh2HRTF`)
 
-**Advanced Blender setup:** [Instructions how to modify default settings of the export script](Change_Blender_export_defaults) - it is possible to customize the default Blender export settings so, but it is not necessary for most users.
+**Advanced Blender setup:** [Instructions how to modify default settings of the export script](Change_Blender_export_defaults) - it is possible to customize the default Blender export settings so, but it is *not needed* for most users.
 
 * * * 
 
@@ -141,17 +132,18 @@ The main simulation solver of the Mesh2HRTF is called "[NumCalc](NumCalc)" and i
 ### Install NumCalc on Windows
 **On Windows**, if you have already extracted [Mesh2HRTF tools](https://sourceforge.net/p/mesh2hrtf-tools/code/ci/master/tree/) then **you are already Done.**
 
-* **Note**, this is valid ONLY if the NumCalc.exe was *compiled AFTER the latest changes to the [NumCalc](NumCalc) source files* ([see commit dates here](https://github.com/Any2HRTF/Mesh2HRTF/tree/develop/mesh2hrtf/NumCalc/Source)). If the NumCalc.exe is obsolete, then you may need to re-compile it.
+* **Note**, this is valid ONLY if the NumCalc.exe was *compiled AFTER the latest changes to the [NumCalc](NumCalc) source files* ([see commit dates here](https://github.com/Any2HRTF/Mesh2HRTF/tree/develop/mesh2hrtf/NumCalc/src)). If the NumCalc.exe is obsolete, then you may need to re-compile it.
 
 
 ### Compiling NumCalc on Linux/Mac
 In Linux/Mac, you do need to compile [NumCalc](NumCalc) from source, but it is extremely easy:
-1. Compile it: in the directory *path/to/your/mesh2hrtf-git/mesh2hrtf/NumCalc/Source*  run the command `make` (in the command line, type "make" and hit Enter)
-2. "Install" (copy) NumCalc to a folder in your program path: in the same directory run `sudo cp NumCalc /usr/local/bin/`
-3. Done.
+1. Compile it: in the directory *path/to/your/mesh2hrtf-git/mesh2hrtf/NumCalc/src* run the command `make` (in the command line, type "make" and hit Enter)
+2. Change to the directory *path/to/your/mesh2hrtf-git/mesh2hrtf/NumCalc/bin* 
+3. "Install" (copy) NumCalc to a folder in your program path: in the same directory run `sudo cp NumCalc /usr/local/bin/`
+4. Done.
 
 **Note:** [NumCalc](NumCalc) is only a single-threaded solver code that could be given a whole project to execute sequentially, but in practice that would be extremely slow, inefficient and risky (if NumCalc is launched without extra parameters, it deletes all previously existing output data and starts-over simulation from the 1st step).
-Therefore it is highly recommended to also use `NumCalcManager.py` from [Mesh2HRTF tools](https://sourceforge.net/p/mesh2hrtf-tools/code/ci/master/tree/) or some other scheduler that can efficiently monitor resource usage and correctly launch multiple NumCalc instances in parallel. 
+Therefore `manage_numcalc_script.py` is provided as a scheduler that can efficiently monitor resource usage and correctly launch multiple NumCalc instances in parallel. 
 
 ### Compiling NumCalc on Windows using MSYS2
 If you need to re-compile NumCalc.exe (compiled binaries are obsolete), then it can be compiled by any MinGW 64bit compiler. This method uses MSYS2 version of MinGW64 compiler, but there are also other valid approaches to use MinGW compiler variants on Windows. 
@@ -159,21 +151,21 @@ If you need to re-compile NumCalc.exe (compiled binaries are obsolete), then it 
 
 1.  Go to https://www.msys2.org and get the MSYS2 by following the excellent Installation instructions on the front-page. 
 	1. First run the Windows Installer using simple GUI.
-	2. Then Update everything using pacman within “MSYS2 MSYS.exe” by pasting-in the following commands (answer “Y” or just hit Enter key on all prompts).  Tip: re-run all update commands more than once until it says that there is nothing more to update.:
+	2. Then open `MSYS2 MSYS.exe` and update everything by pasting-in the following commands (answer “Y” or just hit Enter key on all prompts).  Tip: re-run all update commands more than once until it says that there is nothing more to update.:
 		* `pacman -Syu`    	(Update the package database and base packages.)
 		* `pacman -Su` 		(Update the rest of the base packages)
 	3. Install the MinGW with GCC needed for NumCalc compiling:
 		* `pacman -S --needed base-devel mingw-w64-x86_64-toolchain` 
 	4. Close “MSYS2 MSYS.exe”
 
-2. Open “MSYS2 MinGW 64-bit.exe” that you just installed and proceed to compile NumCalc.exe:
+2. Open `MSYS2 MinGW 64-bit.exe` that you just installed and proceed to compile NumCalc.exe:
 	1. Use the following commands to change to the “Source” folder from which the compilation needs to be started. (To be on the safe side, do not use paths with spaces and non-standard characters):
 		* `cd C:`
-		* `cd path/to/your/mesh2hrtf-git/mesh2hrtf/NumCalc/Source`
+		* `cd path/to/your/mesh2hrtf-git/mesh2hrtf/NumCalc/src`
 		  
 	2. Compile (using the normal Linux make command):
 		* `make`
-	3. You should now have “NumCalc.exe” ready in the source folder, but there are a few steps left before running the simulation. Close “MSYS MinGW 64-bit.exe”
+	3. You should now have “NumCalc.exe” ready in the "bin" folder (path/to/your/mesh2hrtf-git/mesh2hrtf/NumCalc/bin), but there are a few steps left before running the simulation. Close “MSYS MinGW 64-bit.exe”
 
 3. Fixing the DLLs to make your NumCalc.exe work. (Note, it is somehow possible to include all the necessary DLLs into .exe file during compilation, but this method works too):
 	1. Copy your “NumCalc.exe” out to another folder before running it (recommended).
@@ -198,7 +190,7 @@ Most users will not use the following modules.
 
 ### Alternative Matlab Post-Processing
 There is an alternative code for Matlab to generate SOFA files. 
-**Warning** Matlab [Output2HRTF](Output2HRTF) code currently is not equivalent to the Python alternative and may be missing some features (for example SOFA compatibility fixes and ability to merge left and right side SOFA simulations).
+**Warning** Matlab Output2HRTF code may not be fully equivalent to the Python alternative - recommended for advanced users only.
 
 1. Get [Matlab](http://www.mathworks.com/matlab) (very-expensive, commercial software) or Open-source alternative Octave. (Note, instead of using Octave, where compatibility is not being always tested, it is **more reliable to just use Python post-processing**).
 2. Download & extract the open-source Matlab/Octave toolbox [SOFA Matlab API](https://sourceforge.net/projects/sofacoustics/?source=directory) (preferably get the latest source code from [Github](https://github.com/sofacoustics/API_MO).
@@ -212,18 +204,9 @@ These steps are required to visualize the sound pressure on the Mesh, e.g., a 3D
 
 Requirements: [Matlab](http://www.mathworks.com/matlab), [Paraview](https://www.paraview.org/)
 
-- Add the folder *path/to/your/mesh2hrtf-git/mesh2hrtf/PostProcessing* to your Matlab path (with subfolders)
+In older versions the necessary files were in *path/to/your/mesh2hrtf-git/mesh2hrtf/PostProcessing* to your Matlab path (with subfolders)
 
 
-
-### Useful 3rd party software
-This software is not required and not related to Mesh2HRTF, but can be useful for Mesh2HRTF users:
-
-* https://www.meshlab.net/#download - Meshlab is a very powerful but quirky open-source tool for merging and fixing 3D scan data.
-
-* https://www.meshmixer.com/download.html - Quite easy to use, but very slow software for 3D scan merging, cleanup and smoothing.
-
-* ... 
 
 
 * * *
