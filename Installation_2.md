@@ -2,7 +2,7 @@
 
 ------------------------------------------------------------  | Part of the the [Complete Beginner’s tutorial](Basic_HRTF_tutorial) | ------------------------------------------------------------
 ---------- | ---------- | ---------- 
-Previous <<< [tutorial introduction](Basic_HRTF_tutorial)      | last updated in 2022-08-26      | Next >>> [3D scanning](Basic_tutorial_3d_scanning)      
+Previous <<< [tutorial introduction](Basic_HRTF_tutorial)      | last updated in 2022-08-27      | Next >>> [3D scanning](Basic_tutorial_3d_scanning)      
 
 Video version of this tutorial:
 
@@ -92,9 +92,10 @@ This is a *continuation* of Python installation from either Direct or Anaconda P
 	* Remember that this command must be executed in a command-line from the folder containing mesh2HRTF “setup.py” file. (Do not run this inside Python)
 	* note: this Python installation is necessary for any computers that will Run simulations using the recommended "manage_numcalc_script.py" or be used for Python Post-processing of Mesh2HRTF projects.
 
-2. <img src="https://user-images.githubusercontent.com/17532214/181055158-08d469ed-3b17-4d8b-be0b-ba4fa62bc15e.png" width="20%"> manual installation of "pip install psutil" is no longer need.
+2. Done.
 
-3. Done.
+3. <img src="https://user-images.githubusercontent.com/17532214/181055158-08d469ed-3b17-4d8b-be0b-ba4fa62bc15e.png" width="20%"> manual installation of "pip install psutil" is no longer need.
+
 
 
 Optional: **Testing**
@@ -127,7 +128,17 @@ The special mesh2input Add-in is used to generate input data for Mesh2HRTF simul
 * * * 
 
 ## Main Mesh2HRTF simulation program
-The main simulation solver of the Mesh2HRTF is called "[NumCalc](NumCalc)" and is the executable that will run for hours and requires many GigaBytes of memory to find the HRTF solutions.
+The main simulation solver of the Mesh2HRTF is called "[NumCalc](NumCalc)" - it is the executable that will run for hours and requires many GigaBytes of memory to find the HRTF solutions. In addition, there is a "[manage_numcalc_script.py](https://github.com/Any2HRTF/Mesh2HRTF/tree/develop/mesh2hrtf/NumCalc/)" manager that is usually used to run the simulation.
+
+### Install NumCalc manager script
+<img src="https://user-images.githubusercontent.com/17532214/181055158-08d469ed-3b17-4d8b-be0b-ba4fa62bc15e.png" width="20%"> Since 2022-08 "NumCalcManager" functionality is included in the main Mesh2HRTF project but it is necessary to manually locate the correct script:
+
+1. Find `manage_numcalc_script.py` in the extracted Mesh2HRTF folder structure: *path/to/your/mesh2hrtf-git/mesh2hrtf/NumCalc/*
+
+2. Copy `manage_numcalc_script.py` into the folder where you will run Mesh2HRTF simulations: folder where you extracted **[Mesh2HRTF tools](https://sourceforge.net/p/mesh2hrtf-tools/code/ci/master/tree/) is recommended**, but not required.
+
+    * on Windows, "NumCalc_WindowsExe" folder (included in Mesh2HRTF tools) must always be located next to the "manage_numcalc_script.py".
+
 
 ### Install NumCalc on Windows
 **On Windows**, if you have already extracted [Mesh2HRTF tools](https://sourceforge.net/p/mesh2hrtf-tools/code/ci/master/tree/) then **you are already Done.**
