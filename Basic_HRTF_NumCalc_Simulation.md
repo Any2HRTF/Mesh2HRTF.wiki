@@ -4,7 +4,7 @@ Main simulation part of the Mesh2HRTF which is resource intensive and benefits f
 
 ------------------------------------------------------------  | Part of the the [Complete Beginner’s tutorial](Basic_HRTF_tutorial) | ------------------------------------------------------------
 ---------- | ---------- | ---------- 
-Previous <<< [Project Export](Basic_Project_export)     | last updated in 2022-06-23   | Next >>> [Saving HRTF SOFA files](Basic_HRTF_post_processing)      
+Previous <<< [Project Export](Basic_Project_export)     | last updated in 2022-08-27   | Next >>> [Saving HRTF SOFA files](Basic_HRTF_post_processing)      
 
 * * *
 
@@ -17,63 +17,62 @@ Video version of this tutorial:
 
 ## Introduction to the NumCalc solver 
 
-NumCalc solver is the heart of Mesh2HRTF - it is the practical implementation of the algorithms that calculate sound propagation around the head and ears and find the numerical solutions that can be packaged into the HRTF .sofa files.  NumCalc is a powerful audio simulation tool that can be used for [more than just HRTFs](Tutorials). 
+NumCalc solver is the heart of Mesh2HRTF - it is the practical implementation of the algorithms that calculate sound propagation around the head and ears and find the numerical solutions that can be packaged into the HRTF .sofa files.  NumCalc is a powerful audio simulation tool that can be used for [more than just HRTFs](Unix_Tutorials). 
 
 * * *
 
 ## Simulation pre-requisites
 
-Everything for NumCalc is **already installed as part of the Mesh2HRTF [installation](Installation_2)**, but it is very common that the NumCalc simulations are executed on another computer (and another operating system) than the rest of Mesh2HRTF steps. Usual reasons are: because simulation can take many hours (or in worst cases even days) it is nice to avoid blocking the primary computer with simulation loads (note, it is possible to [limit simulation resource usage](https://github.com/Any2HRTF/Mesh2HRTF/wiki/Basic_HRTF_NumCalc_Simulation#limit-simulation-resource-usage)). Plus distributing the simulation over additional computers is very effective way to speed up simulations.  Therefore, 
+**NOTE: skip this paragraph if you run all Mesh2HRTF steps on the same computer.**
+
+Everything for NumCalc is **already installed as part of the Mesh2HRTF [installation](Installation_2)**, but it is very common that the NumCalc simulations are executed on another computer (and another operating system) than the rest of Mesh2HRTF steps. Usual reasons are: because simulation can take several hours (or in extreme cases even days) it is nice to avoid blocking the primary computer with simulation loads (note, it is possible to [limit simulation resource usage](https://github.com/Any2HRTF/Mesh2HRTF/wiki/Basic_HRTF_NumCalc_Simulation#limit-simulation-resource-usage)). Plus distributing the simulation over additional computers is a very effective way to speed up simulations.  Therefore, 
 
 it is good to know **which parts of the Mesh2HRTF [installation](Installation_2) are necessary for a computer that only executes NumCalc simulation**:
 
-1. The most important part is to [install NumCalc](**https://**). 
+1. The most important part is to [install NumCalc](https://github.com/Any2HRTF/Mesh2HRTF/wiki/Installation_2#main-mesh2hrtf-simulation-program). 
 
-     * On Windows, it is usually done by **just extracting the [Mesh2HRTF tools](https://sourceforge.net/p/mesh2hrtf-tools/code/ci/master/tree/)**. 
+     * On Windows, it is usually done by **just extracting the [Mesh2HRTF tools](https://sourceforge.net/p/mesh2hrtf-tools/code/ci/master/tree/)**. + moving the "manage_numcalc_script.py" to the same Mesh2HRTF tools folder where "NumCalc_WindowsExe" is located.
      
-     * On Linux and Mac there is a very fast and simple compilation [step](https://github.com/Any2HRTF/Mesh2HRTF/wiki/Installation_2#compiling-numcalc-on-linuxmac) using the [source code](https://github.com/Any2HRTF/Mesh2HRTF/tree/develop/mesh2hrtf/NumCalc/Source/) from the Mesh2HRTF project.
+     * On Linux and Mac there is a very fast and simple compilation [step](https://github.com/Any2HRTF/Mesh2HRTF/wiki/Installation_2#compiling-numcalc-on-linuxmac) using the [source code](https://github.com/Any2HRTF/Mesh2HRTF/tree/develop/mesh2hrtf/NumCalc/Source/) from the Mesh2HRTF project. + "manage_numcalc_script.py" 
+
+2.  <img src="https://user-images.githubusercontent.com/17532214/181055158-08d469ed-3b17-4d8b-be0b-ba4fa62bc15e.png" width="20%">  make sure you installed ["mesh2hrtf" Python package](https://github.com/Any2HRTF/Mesh2HRTF/wiki/Installation_2#mesh2hrtf-python-package-installation) - it is required to run "manage_numcalc_script.py". 
      
-2. To actually run the NumCalc it is usually necessary to use [NumCalcManager.py](https://sourceforge.net/p/mesh2hrtf-tools/code/ci/master/tree/) (other scripts were used in the past as well). 
+3. To actually run the NumCalc it is highly recommended to use [manage_numcalc_script.py](https://github.com/Any2HRTF/Mesh2HRTF/wiki/Installation_2#install-numcalc-manager-script). 
 
-     * **NumCalcManager.py** is also available among [Mesh2HRTF tools](https://sourceforge.net/p/mesh2hrtf-tools/code/ci/master/tree/), but it is intended **for Linux, Mac and Windows**.
-
-         * On Windows "NumCalcManager.py" and the folder "NumCalc_WindowsExe" *usually* **must stay next to each other**, but as a pair these files can be moved/copied anywhere, even to another computer that has Python 3 with [psutil](https://pypi.org/project/psutil/) package installed.
+     * On Windows "manage_numcalc_script.py" and the folder "NumCalc_WindowsExe" *usually* **must stay next to each other**. Together this file and folder can be moved/copied anywhere, on a computer that has ["mesh2hrtf" Python package](https://github.com/Any2HRTF/Mesh2HRTF/wiki/Installation_2#mesh2hrtf-python-package-installation) installed.
          
-         * On Linux/Mac you only need "NumCalcManager.py". The script will find where you installed NumCalc after the [compilation](https://github.com/Any2HRTF/Mesh2HRTF/wiki/Installation_2#compiling-numcalc-on-linuxmac).
+     * On Linux/Mac you only need "manage_numcalc_script.py". The script will find where you installed NumCalc after the [compilation](https://github.com/Any2HRTF/Mesh2HRTF/wiki/Installation_2#compiling-numcalc-on-linuxmac).
 
-     * As a Python script, NumCalcManager.py [requires Python 3.7+](https://github.com/Any2HRTF/Mesh2HRTF/wiki/Installation_2#install-python-for-mesh2hrtf) and just the single package - `pip install psutil`. 
-
-3. There is **No need to install "mesh2hrtf" Python package** to run NumCalc simulations! 
 
 * * *
 
 ## Run NumCalc simulation
 
-This tutorial describes an approach using “[NumCalcManager.py](https://sourceforge.net/p/mesh2hrtf-tools/code/ci/master/tree/)” which contains a number of very useful performance and convenience features for running NumCalc on any operating system. Otherwise, there are alternative ways to launch NumCalc, including the most primitive "just run the NumCalc.exe" approach. Advanced users are welcome to run NumCalc any way they need - "NumCalcManager.py" has no impact on the final "NumCalc" simulation results. 
+<img src="https://user-images.githubusercontent.com/17532214/181055158-08d469ed-3b17-4d8b-be0b-ba4fa62bc15e.png" width="20%"> - Since 2022-08 "NumCalcManager.py" functionality is part of the main Mesh2HRTF project under a name "manage_numcalc_script.py"
 
-Typical steps to run  NumCalcManager:
+The recommended approach is to use “[manage_numcalc_script.py](https://github.com/Any2HRTF/Mesh2HRTF/wiki/Installation_2#install-numcalc-manager-script)”. Otherwise, there are alternative ways to launch NumCalc, including the most primitive "just run the NumCalc.exe" approach. Advanced users are welcome to run NumCalc any way they need - "manage_numcalc_script.py" has no impact on the final "NumCalc" simulation results. 
 
-1. Following the [Blender project export](https://github.com/Any2HRTF/Mesh2HRTF/wiki/Basic_Project_export#final-export-from-blender) you should have 2 project folders (for left and right HRTF sides) which contain "info.txt" files along with other files and folders. A good place to have these folders is in your `mesh2hrtf-tools` folder, because then  NumCalcManager.py is already located next to the 2 project folders and ready to execute.
+Typical steps to run the simulation:
 
-2. Make sure “[NumCalcManager.py](https://sourceforge.net/p/mesh2hrtf-tools/code/ci/master/tree/)” is located in a valid location:
+1. Following the [Blender project export](https://github.com/Any2HRTF/Mesh2HRTF/wiki/Basic_Project_export#final-export-from-blender) you should have 2 project folders (for left and right HRTF sides) which contain "parameters.json" files along with other files and folders. A good place to have these folders is in your `mesh2hrtf-tools` folder, because then all tutorial steps can be performed in the same place.
 
-    1. The typical NumCalcManager.py location is "**Next to project folders**" - manager script will then scan all project folders next to it and start to simulate each folder sequentially one after another. This approach allows to simulate many HRTF projects one after another without manual launching of every folder.  Any present finished project folders take only a few extra seconds to confirm their status and the manager script will continue executing just the instances that are not yet simulated.
+2. Make sure “[manage_numcalc_script.py](https://github.com/Any2HRTF/Mesh2HRTF/wiki/Installation_2#install-numcalc-manager-script)” is located in a valid location:
 
-    2. The Alternative NumCalcManager.py location is "**Inside one project folder**" - this way only the selected project folder will be executed (not very useful, but supported mode). Note that the "NumCalc_WindowsExe" folder that is necessary on Windows (not used on Linux/Mac) should still be located one level above - next-to the project folder. 
+    1. The typical "manage_numcalc_script.py" location is "**Next to project folders**" - manager script will then scan all project folders next to it and start to simulate each folder sequentially one after another. This approach allows to simulate many HRTF projects one after another without manual launching of every folder. Any present finished project folders take only a few extra seconds to confirm their status and the manager script will continue executing just the instances that are not yet simulated.
 
-3. **Launch the NumCalcManager.py**. 
+    2. The Alternative "manage_numcalc_script.py" location is "**Inside one project folder**" - this way only the selected project folder will be executed (not very useful, but supported mode). Note that the "NumCalc_WindowsExe" folder that is necessary on Windows (not used on Linux/Mac) should still be located one level above - next-to the project folder. 
 
-    *  On Windows, if Python was installed [Directly](https://github.com/Any2HRTF/Mesh2HRTF/wiki/Installation_2#alt-1-direct-python-installation) then it should be possible to just  **Double-click the “NumCalcManager.py”** to launch the simulation. (If double-click does not work, try using right-mouse-click on the “NumCalcManager.py” and use "Open with" ==> "Python 3.x".)
+3. <img src="https://user-images.githubusercontent.com/17532214/181055158-08d469ed-3b17-4d8b-be0b-ba4fa62bc15e.png" width="20%">  - Launch the `manage_numcalc_script.py`. 
+
+    *  On Windows, if Python was installed [Directly](https://github.com/Any2HRTF/Mesh2HRTF/wiki/Installation_2#alt-1-direct-python-installation) then it should be possible to just **Double-click the “manage_numcalc_script.py”** to launch the simulation. (If double-click does not work, try using right-mouse-click on the “manage_numcalc_script.py” and use "Open with" ==> "Python 3.x".)
     
-    *  For Linux, Mac, Windows [Anaconda](https://github.com/Any2HRTF/Mesh2HRTF/wiki/Installation_2#alt-2-anaconda-python-installation) installations or any other Python environment cases it is always possible to write `python NumCalcManager.py`(or possibly "python3 NumCalcManager.py") in the command line of the environment where "[pip install psutil](https://github.com/Any2HRTF/Mesh2HRTF/wiki/Installation_2#mesh2hrtf-python-package-installation)" was installed. 
+    *  For Linux, Mac, Windows [Anaconda](https://github.com/Any2HRTF/Mesh2HRTF/wiki/Installation_2#alt-2-anaconda-python-installation) installations or any other Python environment cases it is always possible to write `python manage_numcalc_script.py`(or possibly "python3 manage_numcalc_script.py") in the command line of the environment where ["mesh2hrtf" Python package](https://github.com/Any2HRTF/Mesh2HRTF/wiki/Installation_2#mesh2hrtf-python-package-installation) was installed. 
     
-    *  Be careful on Windows: **do NOT click inside the Python window**. If you see a “white square cursor” – the “NumCalcManager.py” script will be paused and it will not do anything. To escape the problem: press “Esc” key until “white square cursor” disappears (you should then see some status messages appearing at regular intervals).
+    *  Be careful on Windows: **do NOT click inside the Python window**. If you see a “white square cursor” – the “manage_numcalc_script.py” script will be paused and it will not do anything. To escape the problem: press “Esc” key until “white square cursor” disappears (you should then see some status messages appearing at regular intervals).
     
-    * Antivirus in Windows – if your antivirus raises a concern, it is recommended to treat “NumCalcManager.py” as Installer or Updater to prevent disturbances in repeatedly launching NumCalc.exe files. (anyone can see exactly what "NumCalcManager.py" does, so there is zero safety concern to use the unmodified script).
+    * Antivirus in Windows – if your antivirus raises a concern, it is recommended to treat “manage_numcalc_script.py” as Installer or Updater to prevent disturbances in repeatedly launching NumCalc.exe files. (anyone can see exactly what "manage_numcalc_script.py" does, so there is zero safety concern to use the unmodified script).
        
-    * If “NumCalcManager.py” script exits as soon as it is opened - most likely the issue is that "psutil" Python package is missing. Check the [pre-requisites](https://github.com/Any2HRTF/Mesh2HRTF/wiki/Basic_HRTF_NumCalc_Simulation#simulation-pre-requisites) ("pip install psutil").
-
-**Done.** Now wait for the simulation to complete :)   Note that the simulation normally starts very slow and gets many times faster by the end.
+**Done.** Now wait for the simulation to complete :) 
 
 * * *
 
@@ -89,60 +88,45 @@ Advanced knowledge around NumCalc (not necessary, but may be useful to know):
       
 2. **Two projects == two sources of errors**. Note that any [problem](https://github.com/Any2HRTF/Mesh2HRTF/wiki/Basic_HRTF_NumCalc_Simulation#troubleshooting) or crash in the simulation can happen independently in the LEFT or RIGHT ear projects – even if one ear is perfect, the simulation of the other side may still need checking.
 
-4. **Re-launch “NumCalcManager.py” after it is finished!** To make sure that everything went well and all instances completed their tasks it is recommended to Re-launch “NumCalcManager.py” after the main simulation run is complete. If the project is fully simulated, the “NumCalcManager.py” will quickly report that everything is OK, alternatively it will automatically launch any instances that failed to produce output.
+4. It can be useful to **re-launch “manage_numcalc_script.py” the main simulation run is complete** to make sure that everything went well and all instances completed their tasks. If the project is fully simulated, the “manage_numcalc_script.py” will quickly report that everything is OK, alternatively it will automatically launch any instances that failed to produce output.
 
-3. **Memory usage** (performance & system resources) – the main limitation to the number of instances you can run is system memory (RAM) usage. For reasonable computation time it is necessary to both use all available RAM & CPU resources and avoid RAM overload (which can absolutely slow down processing to a crawl). To manage the resources the simple solution is to use “NumCalcManager.py” which automates the process within one computer.
+3. **Memory usage** (performance & system resources) – the main limitation to the number of instances you can run is system memory (RAM) usage. For reasonable computation time it is necessary to both use all available RAM & CPU resources and avoid RAM overload (which can absolutely slow down processing to a crawl). To manage the resources the simple solution is to use “manage_numcalc_script.py” which runs as many NumCalc instances as possible and automates the process within one computer.
         
       1. **Multiply your simulation speed by running more NumCalc Instances.** Note that each NumCalc instance can only utilize **1 CPU core** (single threaded) and therefore maximum CPU usage of one NumCalc instance can stay well under 10% for your CPU. To utilize more cores, the only option is to run more NumCalc instances (which requires more free RAM).
       
-      2. **More 3D mesh triangles == needs more RAM** – Meshes with less than 15 thousand triangles require modest amounts of RAM/instance and can be calculated in a few hours on a PC with 32 GB of RAM. Meanwhile a mesh with 80k triangles can use over 10 GB of RAM/instance and hours of computation for each step. Note that with 16 GB of RAM available, a computer can easily be RAM limited to run only one instance at a time despite negligibly low CPU usage (one core). For some reference, in [this paper](https://www.academia.edu/15049337/Calculation_of_listener_specific_head_related_transfer_functions_Effect_of_mesh_quality) Table 1 shows some estimates for computation time for a server with plenty of RAM / CPU-core (while most computers would be RAM-limited). 
+      2. **More 3D mesh triangles == needs more RAM** – Meshes with less than 15 thousand triangles require modest amounts of RAM/instance and can be calculated in a few hours on a PC with 32 GB of RAM. Meanwhile a mesh with 80k triangles can use over 10 GB of RAM/instance and hours of computation for each step. Note that with 16 GB of RAM available, a computer can easily be RAM-limited to run only one instance at a time despite negligibly low CPU usage (one core). For some reference, in [this paper](https://www.academia.edu/15049337/Calculation_of_listener_specific_head_related_transfer_functions_Effect_of_mesh_quality) Table 1 shows some estimates for computation time for a server with plenty of RAM / CPU-core (while most computers would be RAM-limited). 
 
-      3. **Higher sound frequency == needs more RAM** – The RAM usage is highly dependent on the frequency that is computed in a given NumCalc instance. If computing 500 Hz takes just a couple of GB of RAM, the same mesh can use over 20GB when calculating 24 kHz. The amounts are approximate and highly dependent on exact mesh polygon count. To find the worst-case scenario early on, “NumCalcManager.py” runs the instances starting from the last one – last instances compute the highest frequency and need the most RAM resources.
-
-         * This also means that in the beginning of the simulation the CPU will be hardly loaded because very few instances can fit into the available RAM, but as simulation progresses it will simulate lower and lower frequencies and eventually number of running  NumCalc instances may even exceed number of available CPU cores and the simulation may be CPU performance limited (usually CPU limits are*much* less significant than RAM limits for the total simulation time). 
-         
-         * In the beginning progress is slow because very few instances can fit into RAM (due to high-frequency), but the last instances are calculated with many running in parallel and the **Simulation progress is dramatically faster in the end compared to the first instances**.
+      3. **Higher sound frequency == needs more RAM** – The RAM usage is highly dependent on the frequency that is computed in a given NumCalc instance. If computing 500 Hz takes just a couple of GB of RAM, the same mesh can use over 20GB when calculating 24 kHz. The amounts are approximate and highly dependent on exact mesh polygon count. “manage_numcalc_script.py” uses special NumCalc RAM requirement estimation command at the start of the simulation to have a rough idea how much memory will be used by each instance.
           
-4. **Use multiple computers** – Each simulation can easily be split into at least 2 parts (left and right side simulation project folders) and each project part can be simulated on any combination of Windows, Linux or Mac computers. When all simulations are complete the data will be merged in in the post-processing step.
+4. **Use multiple computers** – Each simulation can easily be split into at least 2 parts (left and right side simulation project folders) and each project part can be simulated on any combination of Windows, Linux or Mac computers. When all simulations are complete the results can easily be copied back to one computer before running post-processing.
 
-5. Warning – It is **dangerous to run “NumCalc.exe” without correct input arguments**. If NumCalc executable (not the same as “NumCalcManager”) is launched directly in a folder that contains `NC.inp` file, NumCalc *will* delete all existing output data in that folder without warnings. 
+5. Warning – It is **dangerous to run “NumCalc.exe” without correct input arguments**. If NumCalc executable is launched directly in a folder that contains `NC.inp` file, NumCalc *will* delete all existing output data in that folder without warnings. 
 
 
-6. **Do not run multiple** “NumCalcManager.py” scripts on one computer. They will work, but the computer resources will be chaotically managed and the performance will be quite unpredictable. (If you need to schedule additional projects for simulation, it is better to kill the running “NumCalcManager.py” and restart it - you will loose progress in the currently running instances, but “NumCalcManager.py” will correctly scan all new and changed projects and schedule them for simulation.)
+6. **Do not run multiple** “manage_numcalc_script.py” scripts on one computer. They will work, but the computer resources will be chaotically managed and the performance will be quite unpredictable. (If you need to schedule additional projects for simulation, it is better to kill the running “manage_numcalc_script.py” and restart it - you will loose progress in the currently running instances, but “manage_numcalc_script.py” will correctly scan all new and changed projects and schedule them for simulation.)
 
-7. **Interruptions** – “NumCalcManager.py” guarantees that it is safe to kill any “NumCalc.exe” or “NumCalcManager.py” processes at any time and just re-start “NumCalcManager.py” to continue.
+7. **Interruptions** – “manage_numcalc_script.py” guarantees that it is safe to kill any “NumCalc.exe” or “manage_numcalc_script.py” processes at any time and just re-start “manage_numcalc_script.py” to continue.
 
-      * “NumCalcManager.py” never re-runs instances that have completed their simulation. It properly checks the log files to detect which instances are complete. It means that unlike running raw NumCalc.exe, it is safe to launch “NumCalcManager.py” even when the whole project has been simulated to the end (note that if you manually re-start a NumCalc instance, it deletes its existing output data and starts over).
+      * “manage_numcalc_script.py” never re-runs instances that have completed their simulation. It properly checks the log files to detect which instances are complete. It means that unlike running raw NumCalc.exe, it is safe to launch “manage_numcalc_script.py” even when the whole project has been simulated to the end.
 
-      * It can happen that some NumCalc instances (out of the hundreds executed during the simulation) do not complete simulation because the computer was hibernated or any other process caused NumCalc instance to exit. The solution is very simple (see next tip):
+      * It can happen that some NumCalc instances (out of the hundreds executed during the simulation) do not complete simulation because the computer was hibernated or any other process caused NumCalc instance to exit. Rerunning "manage_numcalc_script.py" will fix this.
 
 8. **[Non-convergence](https://github.com/Any2HRTF/Mesh2HRTF/wiki/Basic_HRTF_NumCalc_Simulation#non-convergence-issue)** – If the mesh is not smooth or has other defects the simulation can take 2-3 times longer to run. Normally the solution is found in less than 100 iterations, but in worst Non-convergence cases the simulation may run for 250 iterations before giving up. These extra iterations will prolong the total simulation time.
 
 
 ### Limit simulation resource usage
 
-Ideally the NumCalc should run when the computer is unused (over night?). It is always possible to kill NumCalcManager to immediately free up resources when needed and then just restart NumCalcManager to resume simulation.
+Ideally the NumCalc should run when the computer is unused (over night?). It is always possible to kill "manage_numcalc_script" to immediately free up resources when needed and then just restart "manage_numcalc_script" to resume simulation.
 
-In case you have to multi-task - continue using the computer that is also running "NumCalcManager.py" simulations, it is possible to adjust the setting in the manager script to leave more resources available:
+In case you have to multi-task - continue using the computer that is also running "manage_numcalc_script.py" simulations, it is possible to limit resource usage in the manager script
 
-1. Open/edit the "NumCalcManager.py" script as any text file.
-
-2. Adjust the lines:
-
-   * `RAM_safetyFactor =` - not an ideal control to ensure free memory but if you set safety factor very high (`2.0` or more) then the manager script will always wait for much more free RAM than needed for the next NumCalc instance.  If the simulation is RAM limited, this allows to keep some RAM free at most times.
-   
-   * `Max_CPU_load_percent =` - by setting maximum load limit to a lower percentage it is possible to ensure that there are always free CPU resources left in the system. 
-
-       * Alternatively it is possible to set `Auto_set_MaxInstances = False` and force a particular `Max_Instances =` value for how many NumCalc instances can run simultaneously. (for estimates - one NumCalc instance can load 1 physical CPU core, no multi-threading)
-
-3. Note that NumCalcManager always strives to run one NumCalc instance even if all other checks say that there is not enough RAM or CPU resources. Therefore if you run something resource intensive, even one  NumCalc instance could result in RAM overload and reduced computer performance. 
-
+Check the code inside "manage_numcalc_script.py" or run `python manage_numcalc_script.py -h` for help on available commands. To limit resources there are arguments `--max_ram_load`, `--max_instances` as well as `--max_cpu_load` (not very reliable) and `--ram_safety_factor` (can be used creatively to keep some RAM free).
 
 * * *
 
 ## Troubleshooting 
 
-When using NumCalcManager, each instance of NumCalc simulation will generate:
+When using "manage_numcalc", each instance of NumCalc simulation will generate:
 
 1. `NC*.out` text log file (open it in any text editor). It contains very good readable printouts and statistics written by the NumCalc for diagnostics. Last lines may mention why and during which step NumCalc encountered problems.
 
@@ -164,11 +148,11 @@ In some cases it may also be useful to check the example of a [heathy "info.txt"
 
 #### Immediate crashes of NumCalc
 
-In the most extreme cases, if the first launched NumCalc instance crashes directly, NumCalcManager.py will explicitly stop and warn the user. Such crashes are often due to major defects in the input mesh or if NumCalc executable is not working correctly.
+In the most extreme cases, if the first launched NumCalc instance crashes directly, "manage_numcalc_script.py" will explicitly stop and warn the user. Such crashes are often due to major defects in the input mesh or if NumCalc executable is not working correctly.
 
-* Don't forget that sometimes it may be enough to **just re-try the simulation** (by starting NumCalcManager again).
+* Don't forget that sometimes it may be enough to **just re-try the simulation** (by starting "manage_numcalc_script" again).
 
-* To check that NumCalc executable itself is working, on Windows, check that `/NumCalc_WindowsExe/`folder is next to the NumCalcManager and then double-click the "- run_NumCalc_instance.bat" inside this folder. If everything is working correctly:
+* To check that NumCalc executable itself is working, on Windows, check that `/NumCalc_WindowsExe/`folder is next to the "manage_numcalc_script.py" and then double-click the "- run_NumCalc_instance.bat" inside this folder. If everything is working correctly:
 
      * Among the printouts there will be `No input file found!` - it means that NumCalc works.
      * Also in the same folder NumCalc will create new folder "be.out", and file "NC1-1.out". 
@@ -216,7 +200,7 @@ This problem usually affects only the highest frequencies, but unfortunately it 
 
      * Any other surface disturbance in areas that should have a smooth skin surface.
 
-* **Last resort**: try this workaround: you need to "manually influence the cluster size" (the grouping of elements for the ML-FMM method). It is done by changing a value inside `NC.inp` file (located in the `../your_project/NumCalc/source_1/` folder). On the line `2. Main Parameters II`, set the fourth number to `0.05` (everything else stays as it is):”  for example like this: “ 0 1 0 **0.05** 0 0 0 ”. Then try to continue simulation using NumCalcManager.
+* **Last resort**: try this workaround: you need to "manually influence the cluster size" (the grouping of elements for the ML-FMM method). It is done by changing a value inside `NC.inp` file (located in the `../your_project/NumCalc/source_1/` folder). On the line `2. Main Parameters II`, set the fourth number to `0.05` (everything else stays as it is):”  for example like this: “ 0 1 0 **0.05** 0 0 0 ”. Then try to continue simulation using manage_numcalc_script.
 
 
 #### “[Gaussean points limit issue](https://sourceforge.net/p/mesh2hrtf/tickets/62/)”
