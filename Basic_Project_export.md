@@ -4,7 +4,7 @@ The 1st point where actual Mesh2HRTF project software enters the workflow :)
 
 ------------------------------------------------------------  | Part of the the [Complete Beginner’s tutorial](Basic_HRTF_tutorial) | ------------------------------------------------------------
 ---------- | ---------- | ----------
-Previous <<< [3D mesh optimization](Basic_3D_optimization_and_ReMeshing)      | last updated in 2022-06-23    | Next >>> [The HRTF Simulation](Basic_HRTF_NumCalc_Simulation)
+Previous <<< [3D mesh optimization](Basic_3D_optimization_and_ReMeshing)      | last updated in 2022-08-27    | Next >>> [The HRTF Simulation](Basic_HRTF_NumCalc_Simulation)
 
 * * *
 
@@ -296,7 +296,7 @@ For deeper understanding:
 * For multi-sampling rate SOFA files the [finalize_HRTF_simulation.py](https://sourceforge.net/p/mesh2hrtf-tools/code/ci/master/tree/Finalize_HRTF_simulation/)  script recognizes only 150Hz or 75Hz as valid "Step sizes" and will try to export HRIR files in the following common sampling rates: 192000, 96000, 88200, 48000, 44100.
 
 
-### Evaluation Grids
+### [Evaluation Grids](Evaluation_grids)
 
 For advanced use it can be important to understand and **customize sampling grids**. When the simulation is complete, NumCalc solver outputs data for every point in space that is defined in the Evaluation Grid. These points are the virtual sound sources of the HRTF and the method allows for practically unlimited number of virtual sound sources in an HRTF. In contrast when HRTF is measured using in-ear microphones for each sound source location an actual loudspeaker must be placed in the specified position and a measurement is taken which directly impacts the overall HRTF measurement duration (and there is a practical limit how long can a human sit in an HRTF measurement session).
 
@@ -312,9 +312,9 @@ For advanced use it can be important to understand and **customize sampling grid
 
      * Simulate just a few specific speaker positions - can be useful to minimize SOFA file size if the simulation will only be used with 2.0 or 7.1 surround speaker virtualization without headtracking.
 
-* Some additional information is available **[here](Evaluation%20grids)** and [here](Sampling grids_0.4.0).
+* Some additional information is available the **[Evaluation grids Wiki page](Evaluation_grids)**.
 
-More information and recommendations on specific Evaluation Grids may be added at a later point.
+*More information and recommendations on specific Evaluation Grids may be added at a later point.*
 
 
 ### More Tips
