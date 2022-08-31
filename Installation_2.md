@@ -210,15 +210,5 @@ There is an alternative code for Matlab to generate SOFA files.
 	* and `addpath('path/to/your/SOFA API for Matlab and Octave\API_MO\')`
 
 
-### EvalTools
-These steps are required to visualize the sound pressure on the Mesh, e.g., a 3D head model.
-
-Requirements: [Matlab](http://www.mathworks.com/matlab), [Paraview](https://www.paraview.org/)
-
-In older versions the necessary files were in *path/to/your/mesh2hrtf-git/mesh2hrtf/PostProcessing* to your Matlab path (with subfolders)
-
-
-
-
 * * *
 Next tutorial step >>> [3D scanning](Basic_tutorial_3d_scanning)      
