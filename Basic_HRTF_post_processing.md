@@ -1,14 +1,10 @@
 # Saving HRTF SOFA files
 
-**WARNING:**  |
-  ------------- |
- This Tutorial is valid ONLY for [Mesh2HRTF files from 2022-06-23](https://github.com/Any2HRTF/Mesh2HRTF/tree/f56a6f39998bb1ef542f1b8776491b5550b3dbd8). Update for the 1.0 version will be made closer to the release.  |
-
 The post-processing generates the final HRTF and HRIR .sofa files out of hundreds of individual raw simulation result files.
 
 ------------------------------------------------------------  | Part of the the [Complete Beginner’s tutorial](Basic_HRTF_tutorial) | ------------------------------------------------------------
 ---------- | ---------- | ----------
-Previous <<< [The HRTF Simulation](Basic_HRTF_NumCalc_Simulation)      | last updated in 2022-06-23   | The Last part. ([Extra Application notes](https://github.com/Any2HRTF/Mesh2HRTF/wiki/Basic_HRTF_tutorial#additional-hrtf-help))
+Previous <<< [The HRTF Simulation](Basic_HRTF_NumCalc_Simulation)      | last updated in 2022-08-31   | The Last part. ([Extra Application notes](https://github.com/Any2HRTF/Mesh2HRTF/wiki/Basic_HRTF_tutorial#additional-hrtf-help))
 
 * * *
 
@@ -20,29 +16,27 @@ Video version of this tutorial:
 
 ## Background
 
-Post processing for Mesh2HRTF has several parts, but for most users who just need to create their HRTF everything comes down to running a single file: "finalize_HRTF_simulation.py".
+Post processing for Mesh2HRTF has several parts, but for most users who just need to create their HRTF, everything comes down to running a single file: "finalize_HRTF_simulation.py".
 
 **For reference:**
 
-1. The official post-processing code of the Mesh2HRTF project that is responsible for converting raw simulation results into SOFA files is: "[output2hrtf.py](https://github.com/Any2HRTF/Mesh2HRTF/tree/develop/mesh2hrtf/Output2HRTF)" that runs in Python and requires installation of [mesh2hrtf](https://github.com/Any2HRTF/Mesh2HRTF/wiki/Installation_2#mesh2hrtf-python-package-installation) Python package.
+1. This tutorial explains the simplest post-processing approach, using “**[finalize_hrtf_simulation.py](https://sourceforge.net/p/mesh2hrtf-tools/code/ci/master/tree/Finalize_HRTF_simulation/)**” script. It is made to perform the complete post-processing with zero coding using a single "double-click" or a console command:
 
-    * To launch the Python post-processing each Blender generated project folder has a script called "Output2HRTF.py".
-    * The Python post-processing has a number of extra functions that can be accessed from Python - see **[Mesh2HRTF Python API](https://mesh2hrtf.readthedocs.io/)**
-    * This post processing has a possibility to join Left and Right side projects into a complete HRTF. "merge_sofa_files" function is accessible using Python API commands (it requires some Python scripting).
-
-2. There is an alternative post-processing code of the Mesh2HRTF project which requires commercial Matlab software to run - "[Output2HRTF_Main.m](https://github.com/Any2HRTF/Mesh2HRTF/tree/develop/mesh2hrtf/Output2HRTF/Matlab/)". Matlab post-processing has very similar functionality to the Python post-processing and is recommended only for advanced Matlab users.
-
-    * To launch the Matlab post processing each Blender generated project folder has a script called "Output2HRTF.m".
-    * NOTE: currently this post processing handles just 1 project and that means that *it can not automatically produce complete HRTF* if the simulation contains 2 project folders.
-    * NOTE: even if Mesh2HRTF is used in "Both ears" mode to simulate both ears in one project, the Matlab post-processing produces SOFA files that may not be compatible with for example SPARTA Binauralizer.
-
-3. The “**[finalize_hrtf_simulation.py](https://sourceforge.net/p/mesh2hrtf-tools/code/ci/master/tree/Finalize_HRTF_simulation/)**” script is made to compliment the main Python post-processing of the Mesh2HRTF. This script is currently not part of the Mesh2HRTF project, but it implements a few useful features, all from a single "double-click":
-
-    1. Executes "Output2HRTF.py" files inside both Left and Right side project folders.
-    2. Joins Left and Right halves of the HRTF into a complete HRTF.
-    3. Produces *multi_samplingrate_hrirs* - in addition to the maximum possible sampling rate defined by "Max. frequency" project setting, the "finalize_hrtf_simulation.py" will produce extra HRIR.sofa files at all possible common sampling rates using naming convention as described [here](https://www.flux.audio/2020/07/21/managing-and-importing-hrtf/). Typically this is used to generate 44.1kHz and 48kHz sofa files from a single Mesh2HRTF simulation that uses 150 of 75 Hz frequency step setting.
+    1. Executes the normal "output2hrtf" Python post processing that converts raw simulation results into SOFA files.
+    2. Joins Left and Right halves of the HRTF into a single SOFA file.
+    3. Produces *multi_samplingrate_hrirs* - in addition to the maximum possible sampling rate defined by "Max. frequency" project setting, the "finalize_hrtf_simulation.py" will produce extra HRIR.sofa files at all possible common sampling rates using naming convention as described [here](https://www.flux.audio/2020/07/21/managing-and-importing-hrtf/). Typically this is used to generate 44.1kHz and 48kHz SOFA files from a single Mesh2HRTF simulation that uses 150 of 75 Hz frequency step setting.
     4. Plots the SOFA HRIR data for both ears to give graphical confirmation that the simulation produced valid results.
     5. Has some extra data quality checks and user feedback features to make post-processing more intuitive and help in troubleshooting.
+
+2. The main post-processing code of the Mesh2HRTF project is: "output2hrtf" function in the "mesh2hrtf" Python API - [see the corresponding tutorial](https://github.com/Any2HRTF/Mesh2HRTF/wiki/Unix_Tutorials#post-processing)" how to use it directly. 
+
+    * This code has a number of extra functions that can be accessed by simple Python scripting - see **[Mesh2HRTF Python API](https://mesh2hrtf.readthedocs.io/)**
+    * This is the code to use when Mesh2HRTF is used for non-HRTF audio simulations.
+
+3. There is also an alternative Matlab post-processing code of the Mesh2HRTF project - "[output2hrtf.m](https://github.com/Any2HRTF/Mesh2HRTF/tree/develop/mesh2hrtf/Output2HRTF/output2hrtf.m)". It is very similar in functionality to the Python post-processing but due to reliance on commercial Matlab software, it is recommended only for advanced Matlab users.
+
+    * NOTE: there is no guarantee that Matlab and Python functions have the same functionality or produce equivalent output.
+
 
 * * *
 ## Generate HRTF SOFA file
@@ -70,7 +64,10 @@ The "finalize_HRTF_simulation.py" script is optimized for beginners and executes
       * `HRIR_ARI_48000.png` - image file with a plot of the HRIR.sofa data for quick **visual inspection** that SOFA files look similar to known examples.
       * `HRXX_ARI_xxxxx_2D.pdf` - one more plot of the HRIR/HRTF.sofa data generated by standard Mesh2HRTF function [inspect_sofa_files](https://mesh2hrtf.readthedocs.io/en/latest/mesh2hrtf.html#mesh2hrtf.inspect_sofa_files).
       * `HRXX_ARI_xxxxx_3D.jpeg` - one more plot of the HRIR/HRTF.sofa data generated by standard Mesh2HRTF function [inspect_sofa_files](https://mesh2hrtf.readthedocs.io/en/latest/mesh2hrtf.html#mesh2hrtf.inspect_sofa_files).
-      * `Info.txt` - a simple copy of the project Info file generated by Blender. Can be useful for keeping track of the origin of the SOFA files.
+      * `Paraview vtk files` - folders with files for [visualizing HRTF using Paraview](https://github.com/Any2HRTF/Mesh2HRTF/wiki/Unix_Tutorials#visualization) (can be deleted if not needed).
+      * `parameters.json` - a simple copy of the project info file generated by Blender. Can be useful for keeping track of the origin of the SOFA files.
+
+*Note: to see all OPTIONAL command-line options of the "finalize_hrtf_simulation.py" script run* `python finalize_hrtf_simulation.py -h` from the system command line .
 
 *example of good simulated HRIR data plotted and saved by "finalize_hrtf_simulation.py" v1.2 for graphical comparison*
 <img src="https://sourceforge.net/p/mesh2hrtf-tools/wiki/wiki_Attachments/attachment/HRIR_ARI_50400.png" width="60%">
