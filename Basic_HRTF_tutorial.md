@@ -5,7 +5,7 @@
 
 ------------------------------------------------------------  | Part of the the [Complete Beginner’s tutorial](Basic_HRTF_tutorial) | ------------------------------------------------------------
 ---------- | ---------- | ---------- 
-Start here.      | last updated in 2022-06-23 | Next >>> [Installation of Mesh2HRTF](Installation_2)      
+Start here.      | last updated in 2022-09-12 | Next >>> [Installation of Mesh2HRTF](Installation_2)      
 
 * * *
 
@@ -70,7 +70,8 @@ For researchers and expert users there is also the main Mesh2HRTF [Tutorial](Uni
 
 This list provides a very high-level change log - **relevant only for users who have previously followed this tutorial** and want to see what has changed since.
 
-* 2022-07-01 - **Warning:** Mesh2HRTF project started [major changes](https://github.com/Any2HRTF/Mesh2HRTF/issues/25) in the codebase that are not compatible with this tutorial. Please use fully functional [Mesh2HRTF files from 2022-06-23](https://github.com/Any2HRTF/Mesh2HRTF/tree/f56a6f39998bb1ef542f1b8776491b5550b3dbd8) until further updates to the tutorial.
+* 2022-09-05 - Tutorial & code **fully updated to v1.0 release** - tutorial is safe to use with the latest Develop branch of code. Note, due to major changes, it is necessary to re-download and re-install both Python and Blender code to use Mesh2HRTF.
+* 2022-07-01 - Mesh2HRTF project started [major changes](https://github.com/Any2HRTF/Mesh2HRTF/issues/25) in the codebase that are not compatible with this tutorial. Please use fully functional [Mesh2HRTF files from 2022-06-23](https://github.com/Any2HRTF/Mesh2HRTF/tree/f56a6f39998bb1ef542f1b8776491b5550b3dbd8) until further updates to the tutorial.
 * 2022-06-06 - Finished the video tutorials - 11 videos for the basic HRTF tutorial.
 * 2022-05-16 - Important fixes to the Python post-processing have been uploaded. Please re-download both Mesh2HRTF code from GitHub and Mesh2hrtf-tools ( “finalize_hrtf_simulation.py” should be version 2.05 or higher). Note that If you already have working simulated HRTF, then there is no need to re-process anything.
 * 2022-04-14 - new Mesh2HRTF code revision is now hosted on GitHub - all download links updated and the *new code requires re-installation* of Mesh2HRTF.
@@ -131,36 +132,25 @@ How to run post-processing to generate the HRTF and HRIR .sofa files out of the 
 * * * 
 
 ## Additional HRTF help
-These tutorials explain how to test .sofa HRIR files and listen to the results in some basic scenarios.
+These **"SOFA Application notes"** explain how to test .sofa HRIR files and listen to the results in some common scenarios.
 
-### SOFA Application notes #1 – [General HRTF usage advice](https://sourceforge.net/p/mesh2hrtf-tools/wiki/Application_notes_1_General_HRTF_usage_advice/)
+### #1 – [General HRTF usage advice](https://sourceforge.net/p/mesh2hrtf-tools/wiki/Application_notes_1_General_HRTF_usage_advice/)
 Short primer on the possibilities and limitations of individual HRTFs. [Link](https://sourceforge.net/p/mesh2hrtf-tools/wiki/Application_notes_1_General_HRTF_usage_advice/)
 
-### SOFA Application notes #2 - Quick listening test
-How to quickly listen to some audio using individual HRTF .sofa file. (**To-Do**)
-Video priority - depends on requests.
-[Application_notes_2_Quick_Listening_test]
+### #2 – Quick listening test & DAW setup
+To quickly listen to some audio using individual HRTF .sofa file - Try [Reaper DAW](https://www.reaper.fm) (or any suitable VST host) and apply [SPARTA Binauraliser](https://github.com/leomccormack/SPARTA/releases) VST plugin to hear all audio through the individual HRTF .sofa file (with optional headtracking). For more details how to configure SPARTA Binauraliser, check [this tutorial](https://sourceforge.net/p/mesh2hrtf-tools/wiki/virtual_surround_with_headtracking_tutorial/#sparta-binauraliser). Detailed step-by-step tutorial does not exist, but it is actually very simple to set up.
 
-### SOFA Application notes #3 - Music listening 
-How to route a media player on a PC to listen to music using individual HRTF .sofa file with optional headtracking. Using VSTHost & Sparta binauralizer. (**To-Do**)
-Video priority - depends on requests.
-[Application_notes_3_Music_Listening]
+### #3 – [Everyday use of SOFA HRTF](https://sourceforge.net/p/mesh2hrtf-tools/wiki/Everyday_use_of_SOFA_HRTF/)
+Overview of how to make use of HRTF for all audio content on a Windows PC (music listening, surround sound from video, immersive content production, gaming). [Link](https://sourceforge.net/p/mesh2hrtf-tools/wiki/Everyday_use_of_SOFA_HRTF/)
 
-### SOFA Application notes #4 - DAW setup (Reaper)
-How to set up Reaper DAW to hear all audio through individual HRTF .sofa file with optional headtracking. Using IEM & Sparta plugins in Reaper.(**To-Do**)
-Video priority - depends on requests.
-[Application_notes_4_DAW_setup]
+### #4 – [Individual virtual surround sound with headtracking on a PC](https://sourceforge.net/p/mesh2hrtf-tools/wiki/virtual_surround_with_headtracking_tutorial/)
+Tutorial how to achieve system-wide binauralized 7.1 sound over headphones with optional headtracking that uses any SOFA HRTF and optional [individual headphone calibration](https://sourceforge.net/p/mesh2hrtf-tools/wiki/Earful_tutorial/). [Link](https://sourceforge.net/p/mesh2hrtf-tools/wiki/virtual_surround_with_headtracking_tutorial/)
 
-### SOFA Application notes #5 - Gaming sound 
-How to get in-game 7.1 surround sound over headphones using individual HRTF (**To-Do**)
-Video priority - depends on requests.
-[Application_notes_5_basic_Gaming_sound]
+### #5 – [Advanced headphone Equalization](https://sourceforge.net/p/mesh2hrtf-tools/wiki/Everyday_use_of_SOFA_HRTF/#eq-headphone-equalization)
+(**Work in progress**) How to fine-tune and equalize individual HRTFs for the best results. 
+*Tip* - check the Genelec Aural ID [user manual](https://www.genelec.com/aural-id#resources) for an example of one purely manual method to equalize the HRTF. 
+*NOTE* - Mesh2HRTF outputs **flat HRTFs** - the expected frequency response from headphones at the in-ear microphone position is completely flat. Therefore additional headphone equalization is required - preferably headphone & listener specific EQ or at least generic inverse "diffuse field" equalization. 
 
-### SOFA Application notes #6 - Equalization 
-How to fine-tune and equalize individual HRTFs for the best results. (**To-Do**)
-*Tip* - check the Genelec Aural ID [user manual](https://www.genelec.com/aural-id#resources) for one manual method  to equalize the HRTF. 
-*NOTE* -Mesh2HRTF outputs **flat HRTFs** - the expected frequency response from headphones at the in-ear microphone position is completely flat. Therefore additional headphone equalization is required - preferably headphone specific EQ or at least generic inverse "diffuse field" equalization. 
-[Application_notes_6_Equalization]
 
 * * *
 Next tutorial step >>> [Installation of Mesh2HRTF](Installation_2) 
