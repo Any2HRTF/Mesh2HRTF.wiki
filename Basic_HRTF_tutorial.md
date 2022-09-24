@@ -5,7 +5,7 @@
 
 ------------------------------------------------------------  | Part of the the [Complete Beginner’s tutorial](Basic_HRTF_tutorial) | ------------------------------------------------------------
 ---------- | ---------- | ---------- 
-Start here.      | last updated in 2022-09-12 | Next >>> [Installation of Mesh2HRTF](Installation_2)      
+Start here.      | last updated in 2022-09-24 | Next >>> [Installation of Mesh2HRTF](Installation_2)      
 
 * * *
 
@@ -24,11 +24,11 @@ The Tutorial Introduction:
 
 This tutorial contains a complete beginner’s workflow from nothing to an accurately [simulated individual HRTF (Head Related Transfer Function)](https://youtu.be/3jsYseFc3kw). The result is - industry standard “HRIR.[sofa](https://www.sofaconventions.org)” and "HRTF.[sofa](https://www.sofaconventions.org)" files that can be used for example to:
 
-* Listen to accurate **immersive/surround sound over headphones** that also supports **full 3D head-tracking** - yaw, pitch, and roll. (Mesh2HRTF provides far more accurate and reliable results than consumer-level virtual immersive/surround products.)
+* Listen to accurate **[immersive/surround sound over headphones](https://sourceforge.net/p/mesh2hrtf-tools/wiki/virtual_surround_with_headtracking_tutorial/)** that also supports **full 3D head-tracking** - yaw, pitch, and roll. (Mesh2HRTF provides far more accurate and reliable results than consumer-level immersive or virtual surround products.)
 	
 * Get key information for the **optimal headphone target curve** for a specific person.
 
-* Simulate any number of sound locations (virtual speakers) **for computer gaming, music listening, movie watching, virtual reality (VR), AR, ambisonics (HOA)**, music/sound production, audio research, critical listening, binaural monitoring, and more.
+* Simulate any number of sound locations (virtual speakers) **[for computer gaming, music listening, movie watching](https://sourceforge.net/p/mesh2hrtf-tools/wiki/Everyday_use_of_SOFA_HRTF/), virtual reality (VR), AR, ambisonics (HOA)**, music/sound production, audio research, critical listening, binaural monitoring, and more.
 
 
 For researchers and expert users there is also the main Mesh2HRTF [Tutorial](Unix_Tutorials). In contrast, this tutorial does not assume any prior knowledge and provides just one example workflow how Mesh2HRTF can be used to simulate HRTF. Mesh2HRTF can simulate [not only HRTFs](Unix_Tutorials) and when Mesh2HRTF is used for audio research, some of the statements in this beginner's tutorial may not apply at all.
@@ -71,7 +71,7 @@ For researchers and expert users there is also the main Mesh2HRTF [Tutorial](Uni
 This list provides a very high-level change log - **relevant only for users who have previously followed this tutorial** and want to see what has changed since.
 
 * 2022-09-05 - Tutorial & code **fully updated to v1.0 release** - tutorial is safe to use with the latest Develop branch of code. Note, due to major changes, it is necessary to re-download and re-install both Python and Blender code to use Mesh2HRTF.
-* 2022-07-01 - Mesh2HRTF project started [major changes](https://github.com/Any2HRTF/Mesh2HRTF/issues/25) in the codebase that are not compatible with this tutorial. Please use fully functional [Mesh2HRTF files from 2022-06-23](https://github.com/Any2HRTF/Mesh2HRTF/tree/f56a6f39998bb1ef542f1b8776491b5550b3dbd8) until further updates to the tutorial.
+* 2022-07-01 - Mesh2HRTF project started [major changes](https://github.com/Any2HRTF/Mesh2HRTF/issues/25) in the codebase that were not compatible with this tutorial at that point (no longer relevant since 2022-09-05).
 * 2022-06-06 - Finished the video tutorials - 11 videos for the basic HRTF tutorial.
 * 2022-05-16 - Important fixes to the Python post-processing have been uploaded. Please re-download both Mesh2HRTF code from GitHub and Mesh2hrtf-tools ( “finalize_hrtf_simulation.py” should be version 2.05 or higher). Note that If you already have working simulated HRTF, then there is no need to re-process anything.
 * 2022-04-14 - new Mesh2HRTF code revision is now hosted on GitHub - all download links updated and the *new code requires re-installation* of Mesh2HRTF.
@@ -151,6 +151,8 @@ Tutorial how to achieve system-wide binauralized 7.1 sound over headphones with 
 *Tip* - check the Genelec Aural ID [user manual](https://www.genelec.com/aural-id#resources) for an example of one purely manual method to equalize the HRTF. 
 *NOTE* - Mesh2HRTF outputs **flat HRTFs** - the expected frequency response from headphones at the in-ear microphone position is completely flat. Therefore additional headphone equalization is required - preferably headphone & listener specific EQ or at least generic inverse "diffuse field" equalization. 
 
+### #6 – [Use Mesh2HRTF results in HeSuVi](https://sourceforge.net/p/mesh2hrtf-tools/wiki/Advanced_SOFA_to_HeSuVi_conversion/)
+SOFA files from Mesh2HRTF can be converted to [HeSuVi](https://sourceforge.net/projects/hesuvi/) format to be directly used and compared to most commercial virtual surround solutions.
 
 * * *
 Next tutorial step >>> [Installation of Mesh2HRTF](Installation_2) 
