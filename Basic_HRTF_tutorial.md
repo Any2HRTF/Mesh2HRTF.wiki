@@ -132,13 +132,13 @@ How to run post-processing to generate the HRTF and HRIR .sofa files out of the 
 * * * 
 
 ## Additional HRTF help
-These **"SOFA Application notes"** explain how to test .sofa HRIR files and listen to the results in some common scenarios.
+These **"[SOFA Application notes](https://sourceforge.net/p/mesh2hrtf-tools/wiki/Home/)"** provide additional guidance how to test .sofa HRIR files and listen to the results in some common scenarios.
 
 ### #1 – [General HRTF usage advice](https://sourceforge.net/p/mesh2hrtf-tools/wiki/Application_notes_1_General_HRTF_usage_advice/)
 Short primer on the possibilities and limitations of individual HRTFs. [Link](https://sourceforge.net/p/mesh2hrtf-tools/wiki/Application_notes_1_General_HRTF_usage_advice/)
 
 ### #2 – Quick listening test & DAW setup
-To quickly listen to some audio using individual HRTF .sofa file - Try [Reaper DAW](https://www.reaper.fm) (or any suitable VST host) and apply [SPARTA Binauraliser](https://github.com/leomccormack/SPARTA/releases) VST plugin to hear all audio through the individual HRTF .sofa file (with optional headtracking). For more details how to configure SPARTA Binauraliser, check [this tutorial](https://sourceforge.net/p/mesh2hrtf-tools/wiki/virtual_surround_with_headtracking_tutorial/#sparta-binauraliser). Detailed step-by-step tutorial does not exist, but it is actually very simple to set up.
+To quickly listen to some audio using individual HRTF .sofa file - Try [Reaper DAW](https://www.reaper.fm) (or any suitable VST host) and apply [SPARTA Binauraliser](https://github.com/leomccormack/SPARTA/releases) VST plugin ([see this screenshot](https://sourceforge.net/p/mesh2hrtf-tools/wiki/wiki_files_2/attachment/HeSuVi%20-%20Reaper%20p2.png))to hear all audio through the individual HRTF .sofa file (with optional headtracking). For more details how to configure SPARTA Binauraliser, check [this tutorial](https://sourceforge.net/p/mesh2hrtf-tools/wiki/virtual_surround_with_headtracking_tutorial/#sparta-binauraliser). Detailed step-by-step tutorial does not exist, but it is actually very simple to set up.
 
 ### #3 – [Everyday use of SOFA HRTF](https://sourceforge.net/p/mesh2hrtf-tools/wiki/Everyday_use_of_SOFA_HRTF/)
 Overview of how to make use of HRTF for all audio content on a Windows PC (music listening, surround sound from video, immersive content production, gaming). [Link](https://sourceforge.net/p/mesh2hrtf-tools/wiki/Everyday_use_of_SOFA_HRTF/)
@@ -148,11 +148,12 @@ Tutorial how to achieve system-wide binauralized 7.1 sound over headphones with 
 
 ### #5 – [Advanced headphone Equalization](https://sourceforge.net/p/mesh2hrtf-tools/wiki/Everyday_use_of_SOFA_HRTF/#eq-headphone-equalization)
 (**Work in progress**) How to fine-tune and equalize individual HRTFs for the best results. 
-*Tip* - check the Genelec Aural ID [user manual](https://www.genelec.com/aural-id#resources) for an example of one purely manual method to equalize the HRTF. 
+*Tip* - check the Genelec Aural ID [user manual](https://www.genelec.com/aural-id#resources) for an example of one purely manual method to equalize the HRTF. [Link](https://sourceforge.net/p/mesh2hrtf-tools/wiki/Everyday_use_of_SOFA_HRTF/#eq-headphone-equalization)
+
 *NOTE* - Mesh2HRTF outputs **flat HRTFs** - the expected frequency response from headphones at the in-ear microphone position is completely flat. Therefore additional headphone equalization is required - preferably headphone & listener specific EQ or at least generic inverse "diffuse field" equalization. 
 
 ### #6 – [Use Mesh2HRTF results in HeSuVi](https://sourceforge.net/p/mesh2hrtf-tools/wiki/Advanced_SOFA_to_HeSuVi_conversion/)
-SOFA files from Mesh2HRTF can be converted to [HeSuVi](https://sourceforge.net/projects/hesuvi/) format to be directly used and compared to most commercial virtual surround solutions.
+SOFA files from Mesh2HRTF can be converted to [HeSuVi](https://sourceforge.net/projects/hesuvi/) format to be directly used and compared to most commercial virtual surround solutions. [Link](https://sourceforge.net/p/mesh2hrtf-tools/wiki/Advanced_SOFA_to_HeSuVi_conversion/)
 
 * * *
 Next tutorial step >>> [Installation of Mesh2HRTF](Installation_2) 
