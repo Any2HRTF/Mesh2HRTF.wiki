@@ -9,7 +9,7 @@ These steps are required to export Mesh2HRTF projects from Blender.
 
 Install [Blender](http://www.blender.org) (version 2.80 or newer)
 
-- Open the file *path/to/your/Mesh2HRTF/mesh2hrtf/Mesh2Input/BlenderExport/exportMesh2HRTF.py* in any text editor.
+- Open the file *path/to/your/Mesh2HRTF/mesh2hrtf/Mesh2Input/mesh2input.py* in any text editor.
 - Change the default value of the variable `programPath` to the absolute path of the *mesh2hrtf*  folder by changing the line `default=r"/path/to/mesh2hrtf",`.  The folder that you enter should contain the sub-folders *Mesh2Input*, *NumCalc*, and *Output2HRTF*
 - Open Blender, and go to `Edit -> Preferences -> Add-ons` in the menu.
 - Press `Install...`, navigate to *path/to/your/Mesh2HRTF/mesh2hrtf/Mesh2Input/BlenderExport/exportMesh2HRTF.py* and press `Install add-on`.
