@@ -3,11 +3,13 @@ The starting point of an HRTF simulation is a good 3D mesh of both ears and a re
 
 ------------------------------------------------------------  | Part of the the [Complete Beginner’s tutorial](Basic_HRTF_tutorial) | ------------------------------------------------------------
 ---------- | ---------- | ---------- 
-Previous <<< [Installation of Mesh2HRTF](Installation_2)      | last updated in 2022-06-23 | Next >>> [3D mesh clean-up and merging](Basic_3D_Mesh_cleanup_and_merging)      
+Previous <<< [Installation of Mesh2HRTF](Installation_2)      | last updated in 2023-01-15 | Next >>> [3D mesh clean-up and merging](Basic_3D_Mesh_cleanup_and_merging)      
 
 * * *
 
 Video version of this tutorial:
+
+> Note: **[Example 3D mesh is available](https://sourceforge.net/p/hrtf-examples/code/ci/master/tree/Kemar_for_Mesh2HRTF/)** for simulation. If you would like to test Mesh2HRTF without 3D scanning - download the [example high-quality 3D scan of a Kemar dummy](https://sourceforge.net/p/hrtf-examples/code/ci/master/tree/Kemar_for_Mesh2HRTF/) and jump straight to:  ___  https://youtu.be/wRvSooD0n0E?t=641 ___ .
 
 [<img src="https://user-images.githubusercontent.com/17532214/180888821-77f85f23-82f4-4eb8-ab45-2191633c0691.png" width="25%">](https://www.youtube.com/watch?v=LUjAlIk_m3k&list=PL_ltVAvBZpIJQLVxkglhIaGA_NNoirEk2&index=4)
 [<img src="https://user-images.githubusercontent.com/17532214/180888835-cf887e9b-141d-4dd2-9bc6-c586cf4fad8f.png" width="25%">](https://www.youtube.com/watch?v=a4g9xtLeP28&list=PL_ltVAvBZpIJQLVxkglhIaGA_NNoirEk2&index=5)
