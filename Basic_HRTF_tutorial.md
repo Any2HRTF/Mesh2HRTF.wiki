@@ -5,7 +5,7 @@
 
 ------------------------------------------------------------  | Part of the the [Complete Beginner’s tutorial](Basic_HRTF_tutorial) | ------------------------------------------------------------
 ---------- | ---------- | ---------- 
-Start here.      | last updated in 2022-09-24 | Next >>> [Installation of Mesh2HRTF](Installation_2)      
+Start here.      | last updated in 2023-01-15 | Next >>> [Installation of Mesh2HRTF](Installation_2)      
 
 * * *
 
@@ -38,7 +38,7 @@ For researchers and expert users there is also the main Mesh2HRTF [Tutorial](Uni
 
 1. A simulation computer (Linux, Mac or Windows) with at least **16GB of RAM**. Recommended 32GB or even more system memory (RAM). 
 	
-2. Accurate 3D mesh of individual’s ears and head shape. Such 3D scan can be acquired by:
+2. Accurate 3D mesh of individual’s ears and head shape (OR try [example 3D mesh](https://sourceforge.net/p/hrtf-examples/code/ci/master/tree/Kemar_for_Mesh2HRTF/) that is a ready for testing Mesh2HRTF). Such 3D scan can be acquired by:
 	
       1. Using FaceID camera and ~10 USD app on most recent Apple iPhone models (process is [described in detail in this tutorial](Basic_tutorial_3d_scanning)). 
 		
@@ -93,6 +93,8 @@ How to install Mesh2HRTF. [Link](Installation_2)
 ### [3D scanning](Basic_tutorial_3d_scanning)
 How to 3D scan the ears and head for Mesh2HRTF. [Link](Basic_tutorial_3d_scanning)
 
+> Note: **[Example 3D mesh is available](https://sourceforge.net/p/hrtf-examples/code/ci/master/tree/Kemar_for_Mesh2HRTF/)** for simulation. If you would like to test Mesh2HRTF without 3D scanning - download the [example high-quality 3D scan of a Kemar dummy](https://sourceforge.net/p/hrtf-examples/code/ci/master/tree/Kemar_for_Mesh2HRTF/) and jump straight to: https://youtu.be/wRvSooD0n0E?t=641 .
+
 [<img src="https://user-images.githubusercontent.com/17532214/180888821-77f85f23-82f4-4eb8-ab45-2191633c0691.png" width="25%">](https://www.youtube.com/watch?v=LUjAlIk_m3k&list=PL_ltVAvBZpIJQLVxkglhIaGA_NNoirEk2&index=4)
 [<img src="https://user-images.githubusercontent.com/17532214/180888835-cf887e9b-141d-4dd2-9bc6-c586cf4fad8f.png" width="25%">](https://www.youtube.com/watch?v=a4g9xtLeP28&list=PL_ltVAvBZpIJQLVxkglhIaGA_NNoirEk2&index=5)
 
@@ -144,6 +146,9 @@ To quickly listen to some audio using individual HRTF .sofa file - Try [Reaper D
 Overview of how to make use of HRTF for all audio content on a Windows PC (music listening, surround sound from video, immersive content production, gaming). [Link](https://sourceforge.net/p/mesh2hrtf-tools/wiki/Everyday_use_of_SOFA_HRTF/)
 
 ### #4 – [Individual virtual surround sound with headtracking on a PC](https://sourceforge.net/p/mesh2hrtf-tools/wiki/virtual_surround_with_headtracking_tutorial/)
+
+[![HRTF Usage](https://user-images.githubusercontent.com/17532214/212534915-e9af0a40-b2d0-4fa6-96f1-f540ede23e95.png)](https://www.youtube.com/watch?v=ccw8SMG_kqw&list=PL_ltVAvBZpIJQLVxkglhIaGA_NNoirEk2&index=2)
+
 Tutorial how to achieve system-wide binauralized 7.1 sound over headphones with optional headtracking that uses any SOFA HRTF and optional [individual headphone calibration](https://sourceforge.net/p/mesh2hrtf-tools/wiki/Earful_tutorial/). [Link](https://sourceforge.net/p/mesh2hrtf-tools/wiki/virtual_surround_with_headtracking_tutorial/)
 
 ### #5 – [Advanced headphone Equalization](https://sourceforge.net/p/mesh2hrtf-tools/wiki/Everyday_use_of_SOFA_HRTF/#eq-headphone-equalization)
@@ -152,8 +157,8 @@ Tutorial how to achieve system-wide binauralized 7.1 sound over headphones with 
 
 *NOTE* - Mesh2HRTF outputs **flat HRTFs** - the expected frequency response from headphones at the in-ear microphone position is completely flat. Therefore additional headphone equalization is required - preferably headphone & listener specific EQ or at least generic inverse "diffuse field" equalization. 
 
-### #6 – [Use Mesh2HRTF results in HeSuVi](https://sourceforge.net/p/mesh2hrtf-tools/wiki/Advanced_SOFA_to_HeSuVi_conversion/)
-SOFA files from Mesh2HRTF can be converted to [HeSuVi](https://sourceforge.net/projects/hesuvi/) format to be directly used and compared to most commercial virtual surround solutions. [Link](https://sourceforge.net/p/mesh2hrtf-tools/wiki/Advanced_SOFA_to_HeSuVi_conversion/)
+### #6 – [Use Mesh2HRTF results in HeSuVi](https://sourceforge.net/p/mesh2hrtf-tools/wiki/Everyday_use_of_SOFA_HRTF/#hesuvi)
+SOFA files from Mesh2HRTF can be easily converted to HeSuVi format to be directly used and compared to most commercial virtual surround solutions. [Link](https://sourceforge.net/p/mesh2hrtf-tools/wiki/Everyday_use_of_SOFA_HRTF/#hesuvi)
 
 * * *
 Next tutorial step >>> [Installation of Mesh2HRTF](Installation_2) 
