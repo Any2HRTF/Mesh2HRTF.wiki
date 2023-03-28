@@ -8,3 +8,10 @@ Mesh2HRTF 1.x is contained in the `develop` branch of the [Mesh2HRTF repository]
 
 ### Mesh2HRTF 0.x [(go to documentation)](https://github.com/Any2HRTF/Mesh2HRTF/wiki/Mesh2HRTF_0.5.0_and_below)
 Mesh2HRTF 0.x works with Blender v2.79 and below. It is not maintained anymore. The last version, Mesh2HRTF 0.5.0, can be found in the [release section](https://github.com/Any2HRTF/Mesh2HRTF/releases).
+
+### Third party contributions
+We are aware of the following third party contributions to Mesh2HRTF. Note that we do not test nor can officially support these contributions. If you experience issues with them, please contact the authors directly
+
+* **Mesh2HRTF_tools:** Scripts and additional documentation to run Mesh2HRTF simulations. These tools are featured in the [Beginners Tutorial](Basic_HRTF_tutorial) and showcase one specific way of using HRTFs. We recommend to also check the [Official Tutorials](Unix_Tutorials) for a complete overview of Mesh2HRTF.
+* **Alternative to manage_numcalc.py:** A class based alternative for the automatic parallelization of Mesh2HRTF projects that can be found [here](https://gist.github.com/marclava/65c8514e5adc46664940c83b1a43aefc)
+* [**Mesh2Scattering**](https://pypi.org/project/mesh2scattering/)**:** Mesh2scattering is based on Mesh2HRTF and is an open-source project aiming an easy-to-use software package for the numerical calculation of scattering pattern and scattering and diffusion coefficients of any surface.
