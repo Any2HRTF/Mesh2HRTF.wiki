@@ -4,10 +4,10 @@ Mesh2HRTF is an open-source project aiming at providing an easy-to-use software 
 
 ### Mesh2HRTF 1.x [(go to documentation)](https://github.com/Any2HRTF/Mesh2HRTF/wiki/Mesh2HRTF-1.x)
 
-Mesh2HRTF 1.x is contained in the `develop` branch of the [Mesh2HRTF repository](https://github.com/Any2HRTF/Mesh2HRTF). It works with Blender v2.80 and above. See the history file in the develop branch for a detailed list of changes.
+The latest stable release of Mesh2HRTF is contained in the `master` branch of the [Mesh2HRTF repository](https://github.com/Any2HRTF/Mesh2HRTF) and on the [release page](https://github.com/Any2HRTF/Mesh2HRTF/releases). It works with Blender v2.80 and above. See the history file in the develop branch for a detailed list of changes.
 
 ### Mesh2HRTF 0.x [(go to documentation)](https://github.com/Any2HRTF/Mesh2HRTF/wiki/Mesh2HRTF_0.5.0_and_below)
-Mesh2HRTF 0.x works with Blender v2.79 and below. It is not maintained anymore. The last version, Mesh2HRTF 0.5.0, can be found in the [release section](https://github.com/Any2HRTF/Mesh2HRTF/releases).
+Mesh2HRTF 0.x works with Blender v2.79 and below. It is not maintained anymore. The last version, Mesh2HRTF 0.5.0, can be found in the [release page](https://github.com/Any2HRTF/Mesh2HRTF/releases).
 
 ### Third party contributions
 We are aware of the following third party contributions to Mesh2HRTF. Note that we do not test nor can officially support these contributions. If you experience issues with them, please contact the authors directly
