@@ -2,7 +2,7 @@
 
 ------------------------------------------------------------  | Part of the the [Complete Beginner’s tutorial](Basic_HRTF_tutorial) | ------------------------------------------------------------
 ---------- | ---------- | ---------- 
-Previous <<< [tutorial introduction](Basic_HRTF_tutorial)      | last updated in 2022-08-27      | Next >>> [3D scanning](Basic_tutorial_3d_scanning)      
+Previous <<< [tutorial introduction](Basic_HRTF_tutorial)      | last updated in 2023-04-29      | Next >>> [3D scanning](Basic_tutorial_3d_scanning)      
 
 Video version of this tutorial:
 
@@ -16,11 +16,12 @@ The **main instructions can be found here:** [Installation] and cover the primar
 ## Downloads and pre-requisites
 To run common Mesh2HRTF workflows (as needed for this [Complete Beginner’s tutorial](Basic_HRTF_tutorial)) you need to:
 
-1. [Download Mesh2HRTF code](https://github.com/Any2HRTF/Mesh2HRTF/tree/develop) from GitHub by clicking on `Code ==> Download ZIP` and unpacking the zip file. Alternatively (for advanced users), clone the git repository to be able to use Git for fetching future updates. 
+1. [Download the latest release of Mesh2HRTF "Source code (zip)"](https://github.com/Any2HRTF/Mesh2HRTF/releases) from GitHub and extract it to "mesh2hrtf" folder. 
+    * <img src="https://user-images.githubusercontent.com/17532214/181055158-08d469ed-3b17-4d8b-be0b-ba4fa62bc15e.png" width="20%"> since the video tutorials Mesh2HRTF is now fully [released](https://github.com/Any2HRTF/Mesh2HRTF/releases). Note that any release contains the same files as the master [Code](https://github.com/Any2HRTF/Mesh2HRTF) repository - cloning git repository is still a valid installation approach.
+    * Place the extracted "mesh2hrtf" folder in a good location - this folder must stay in the same location as long as you will use Mesh2HRTF.
+    * Note - Mesh2HRTF project has been moved to GitHub since June 2022. Previously the code was hosted on [SourceForge](https://sourceforge.net/p/mesh2hrtf/git/).
+    * Note - for the absolute latest code, you can try using [code from the Develop branch](https://github.com/Any2HRTF/Mesh2HRTF/tree/develop) by clicking on `Code ==> Download ZIP` and unpacking the zip file. Alternatively (for advanced users), clone the git repository to be able to use Git for fetching future updates.
 
-    * <img src="https://user-images.githubusercontent.com/17532214/181055158-08d469ed-3b17-4d8b-be0b-ba4fa62bc15e.png" width="20%"> Mesh2HRTF software has been moved to [GitHub](https://github.com/Any2HRTF/Mesh2HRTF/tree/f56a6f39998bb1ef542f1b8776491b5550b3dbd8). Previously the code was hosted on [SourceForge](https://sourceforge.net/p/mesh2hrtf/git/). 
-    * At this moment, the `master` branch is NOT up-to-date and is no longer supported and the final v1.0 is not yet released.
-    * Note - place the extracted "mesh2hrtf" folder in a good location - this folder must stay in the same location as long as you will use Mesh2HRTF.
 
 2. [Download extra Mesh2HRTF tools](https://sourceforge.net/p/mesh2hrtf-tools/code/ci/master/tree/) from SourceForge the same way (click on `Download Snapshot` and unpack the zip file, or clone the repository). 
 
