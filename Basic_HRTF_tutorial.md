@@ -5,7 +5,7 @@
 
 ------------------------------------------------------------  | Part of the the [Complete Beginner’s tutorial](Basic_HRTF_tutorial) | ------------------------------------------------------------
 ---------- | ---------- | ---------- 
-Start here.      | last updated in 2023-01-15 | Next >>> [Installation of Mesh2HRTF](Installation_2)      
+Start here.      | last updated in 2023-04-29 | Next >>> [Installation of Mesh2HRTF](Installation_2)      
 
 * * *
 
@@ -70,6 +70,7 @@ For researchers and expert users there is also the main Mesh2HRTF [Tutorial](Uni
 
 This list provides a very high-level change log - **relevant only for users who have previously followed this tutorial** and want to see what has changed since.
 
+* 2023-04-29 - Updated links to the Release version of Mesh2HRTF. Minor changes only. 
 * 2022-09-05 - Tutorial & code **fully updated to v1.0 release** - tutorial is safe to use with the latest Develop branch of code. Note, due to major changes, it is necessary to re-download and re-install both Python and Blender code to use Mesh2HRTF.
 * 2022-07-01 - Mesh2HRTF project started [major changes](https://github.com/Any2HRTF/Mesh2HRTF/issues/25) in the codebase that were not compatible with this tutorial at that point (no longer relevant since 2022-09-05).
 * 2022-06-06 - Finished the video tutorials - 11 videos for the basic HRTF tutorial.
