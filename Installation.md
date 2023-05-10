@@ -54,16 +54,6 @@ Note that the `-e` option will make changes in mesh2HRTF immediately available. 
 You can now use *mesh2HRTF*  by importing it in your Python code, e.g.
 `import mesh2hrtf as m2h`
 
-**Testing**
-If you want to develop or test *mesh2HRTF* make sure to also install the requirements listed in *setup.py* under `test_requirements`, e.g.
-`pip install -r requirements_python.txt`
-
-Don't forget to
-
-`pip install ipykernel`
-
-in case you want to interactively debug your changes.
-
 ### Using mesh2HRTF with Matlab
 These steps are required to save HRTFs as SOFA files using Matlab.
 
@@ -72,3 +62,11 @@ Requirements: [Octave](https://www.gnu.org/software/octave/index) or [Matlab](ht
 - Add the folder *path/to/your/Mesh2HRTF/mesh2hrtf* and all sub-folders to your Matlab [path](https://de.mathworks.com/help/matlab/ref/addpath.html)
 - Downlaod and add the [SOFA Matlab API](https://sourceforge.net/projects/sofacoustics/?source=directory) (or get the source code from [Github](https://github.com/sofacoustics/API_MO) to have the latest version) to your Matlab path by running `SOFAstart.m`
 - (Note: you perhaps need a workaround to permanently add the folders to the MATLAB search path. Mine was replacing the *pathdef.m* file in */usr/local/MATLAB/R2020b/toolbox/local*.)
+
+### Using Mesh2HRTF with Docker
+
+We provide a [Dockerfile](https://github.com/Any2HRTF/Mesh2HRTF/blob/master/Dockerfile) in case you want to use Mesh2HRTF as a containerized app. More information about this are contained in the dockerfile itself.
+
+### For developers
+
+If you want to develop or test *mesh2HRTF* you will find more information in the [contributing guidelines](https://github.com/Any2HRTF/Mesh2HRTF/blob/master/CONTRIBUTING.rst)
