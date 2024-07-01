@@ -65,7 +65,7 @@ Requirements: [Octave](https://www.gnu.org/software/octave/index) or [Matlab](ht
 
 ### Using Mesh2HRTF with Docker
 
-We provide a [Dockerfile](https://github.com/Any2HRTF/Mesh2HRTF/blob/master/Dockerfile) in case you want to use Mesh2HRTF as a containerized app. More information about this are contained in the dockerfile itself.
+We provide a [Docker Image](https://hub.docker.com/repository/docker/fabrin/mesh2hrtf/general) in case you want to use Mesh2HRTF as a containerized app. If you want to modify the container, check out the [Dockerfile](https://github.com/Any2HRTF/Mesh2HRTF/blob/master/Dockerfile).
 
 ### For developers
 
