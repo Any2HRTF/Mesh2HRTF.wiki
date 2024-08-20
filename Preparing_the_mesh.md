@@ -19,3 +19,6 @@ The is best achieved through remeshing (also termed mesh grading) and there are 
 
 7. **Assigning the materials.**
 If you are using the source types 'Both ears', 'Left ear', or 'Right ear', you need to assign the materials 'Skin', 'Left ear', and 'Right ear' to the mesh. An initial assignment can be done automatically with the BlenderAddon *AssignMaterials.py* located in the *[Mesh2Input folder](https://github.com/Any2HRTF/Mesh2HRTF/tree/master/mesh2hrtf/Mesh2Input)*.
+
+8. **Check the geometry before exporting project folders. **
+It is important to note that the geometry should not have any non-manifolds, self intersections or sharp edges before exporting the project folders. To make sure that the geometry is fine, such check can be done automatically with the BlenderAddon *3D-print checks" which checks for such non-manifolds and intersections. 
