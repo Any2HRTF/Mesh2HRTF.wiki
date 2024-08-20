@@ -1,0 +1,1 @@
+Before exporting the project folders, it is important to make a note that the graded meshes should not have any non-manifolds, self intersections or sharp edges. For more details refer to the new add-on in Export Mesh2HRTF called "Check 3D print- geometry"
