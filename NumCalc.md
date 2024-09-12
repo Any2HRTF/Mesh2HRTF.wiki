@@ -15,9 +15,10 @@ The results would be saved as in the example above in the folder *be.out* and th
 ### Optimized multiple instance use (introduced in Mesh2HRTF 1.0.0)
 The function `manage_numcalc` (cf. [Mesh2HRTF API](Mesh2HRTF_API) available only in Python) or the script `manage_numcalc_script.py` on the repository folder *NumCalc* can be used to parallelize NumCalc in a close to optimal manner. The NumCalc manager monitors available resources (available threads, CPU, RAM) and starts a new NumCalc instance whenever possible.
 
-### Additional command line arguments (introduced in Mesh2HRTF 1.0.0)
+## Additional command line arguments (introduced in Mesh2HRTF 1.x)
 - The required RAM per frequency step can be estimated with the flag `-estimate_ram`. The estimated values in GB are written to *Memory.txt*. This is used by the NumCalc manager and the estimates can be read with the function `read_ram_etimates` from the [Mesh2HRTF API](https://mesh2hrtf.readthedocs.io/)
 - You can control the maximum number of iterations done for each frequency step by passing the `-nitermax` option followed by the number, i.e. `NumCalc -nitermax 10`. This should usually not be required.
+- You can use the flag `-check_normals` to enable checking of all face normals are pointing to the same domain. They must point outwards for computing HRTFs, because this is an exterior problem.
 - Adding `>NumCalc.txt` to the command creates an additional log file.
 - Adding `2>NumCalcErr.txt` to the command creates an additional error log file, i.e. `NumCalc >NumCalc.txt 2>NumCalcErr.txt`
 
