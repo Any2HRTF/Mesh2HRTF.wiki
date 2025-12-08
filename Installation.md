@@ -42,12 +42,12 @@ It is recommended to create an environment for *mesh2hrtf*. This can for example
 `conda activate mesh2hrtf`
 
 **Install mesh2hrtf package**
-To make mesh2HRTF available in Python, go to your mesh2HRTF directory (the one containing *setup.py*) by running
+To make mesh2HRTF available in Python, go to your mesh2HRTF directory (the one containing the subfolders *deocs*, *mesh2hrtf*, and *tests*) by running
 `cd your/path/to/mesh2hrtf-git`
 
 Then install mesh2HRTF using pip
 
-`pip install -e .`
+`pip install -e ".[dev]"`
 
 Note that the `-e` option will make changes in mesh2HRTF immediately available. This is helpful if you adapt parts of the code to your needs. If you do not want this, omit this option.
 
